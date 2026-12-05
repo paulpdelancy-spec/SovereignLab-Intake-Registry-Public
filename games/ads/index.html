@@ -55,4 +55,50 @@ else form(null)},function(){clear();card().appendChild(h("p","err","That link is
 start();
 })();
 </script>
-<p class="mut">&copy; 2026 SovereignLab. All rights reserved.</p></main></body></html>
+<p class="mut">&copy; 2026 SovereignLab. All rights reserved.</p></main><!-- SL-AUDIO START -->
+<div id="slAudio" style="position:fixed;right:10px;bottom:10px;z-index:9999;background:#14213d;color:#fff;padding:8px;border-radius:10px;font:14px sans-serif;max-width:calc(100vw - 36px)">
+<button type="button" id="slMusic" aria-pressed="false">Play music</button>
+<input id="slVol" type="range" min="0" max="100" value="35" aria-label="Music volume" style="width:80px;vertical-align:middle">
+<button type="button" id="slPromo" hidden>Play briefings</button>
+<button type="button" id="slNext" hidden>Next</button>
+<div id="slNow" aria-live="polite" style="font-size:12px"></div>
+</div>
+<script>
+(function(){
+var LIST=[{"src": "../promo/SovereignLab_Briefing_2026-11-07.mp3", "title": "2026-11-07"}, {"src": "../promo/SovereignLab_Briefing_2026-11-09.mp3", "title": "2026-11-09"}, {"src": "../promo/SovereignLab_Briefing_2026-11-10.mp3", "title": "2026-11-10"}, {"src": "../promo/SovereignLab_Briefing_2026-11-11.mp3", "title": "2026-11-11"}, {"src": "../promo/SovereignLab_Briefing_2026-11-12.mp3", "title": "2026-11-12"}, {"src": "../promo/SovereignLab_Briefing_2026-11-13.mp3", "title": "2026-11-13"}, {"src": "../promo/SovereignLab_Briefing_2026-11-15.mp3", "title": "2026-11-15"}, {"src": "../promo/SovereignLab_Briefing_2026-11-16.mp3", "title": "2026-11-16"}, {"src": "../promo/SovereignLab_Briefing_2026-11-17.mp3", "title": "2026-11-17"}, {"src": "../promo/SovereignLab_Briefing_2026-11-18.mp3", "title": "2026-11-18"}, {"src": "../promo/SovereignLab_Briefing_2026-11-19.mp3", "title": "2026-11-19"}, {"src": "../promo/SovereignLab_Briefing_2026-11-21.mp3", "title": "2026-11-21"}, {"src": "../promo/SovereignLab_Briefing_2026-11-22.mp3", "title": "2026-11-22"}, {"src": "../promo/SovereignLab_Briefing_2026-11-23.mp3", "title": "2026-11-23"}, {"src": "../promo/SovereignLab_Briefing_2026-11-24.mp3", "title": "2026-11-24"}, {"src": "../promo/SovereignLab_Briefing_2026-11-25.mp3", "title": "2026-11-25"}, {"src": "../promo/SovereignLab_Briefing_2026-11-26.mp3", "title": "2026-11-26"}, {"src": "../promo/SovereignLab_Briefing_2026-11-29.mp3", "title": "2026-11-29"}, {"src": "../promo/SovereignLab_Briefing_2026-11-30.mp3", "title": "2026-11-30"}, {"src": "../promo/SovereignLab_Briefing_2026-12-01.mp3", "title": "2026-12-01"}], GAP=3000;
+var $=function(i){return document.getElementById(i)};
+var ctx,master,timer,on=false,step=0,when=0;
+// Beethoven, "Ode to Joy" theme (1824, public domain), synthesized live
+var N={G3:196,C4:261.63,D4:293.66,E4:329.63,F4:349.23,G4:392,C3:130.81,G2:98};
+var A="E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 ";
+var TUNE=(A+"E4:1.5 D4:.5 D4:2 "+A+"D4:1.5 C4:.5 C4:2").split(" ").map(function(s){var p=s.split(":");return[p[0],+(p[1]||1)]});
+function tone(f,t,d,v){var o=ctx.createOscillator(),g=ctx.createGain();o.type="triangle";o.frequency.value=f;
+g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.08);g.gain.linearRampToValueAtTime(0,t+d);
+o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.05)}
+function schedule(){while(when<ctx.currentTime+1){var n=TUNE[step],d=n[1]*.65;tone(N[n[0]],when,d,.25);
+if(step%4===0)tone(step%8<4?N.C3:N.G2,when,2.4,.18);when+=d;step=(step+1)%TUNE.length;if(!step)when+=2}}
+var audio=new Audio(),idx=0,playing=false,wait;
+function level(){if(master)master.gain.value=$("slVol").value/100*(playing?.12:1)}
+$("slVol").oninput=level;
+$("slMusic").onclick=function(){
+ if(!ctx){var C=window.AudioContext||window.webkitAudioContext;ctx=new C();master=ctx.createGain();master.connect(ctx.destination)}
+ on=!on;this.textContent=on?"Stop music":"Play music";this.setAttribute("aria-pressed",on);
+ if(on){ctx.resume();level();step=0;when=ctx.currentTime+.1;schedule();timer=setInterval(schedule,250)}
+ else{clearInterval(timer);ctx.suspend()}};
+var gap=false;
+function label(){$("slPromo").textContent=playing?"Pause briefings":"Play briefings";$("slNext").hidden=!playing;level()}
+function stop(msg){playing=false;clearTimeout(wait);audio.pause();$("slNow").textContent=msg||"";label()}
+function play(i){clearTimeout(wait);gap=false;if(i>=LIST.length){idx=0;audio.removeAttribute("src");return stop("All briefings played")}
+ idx=i;playing=true;label();audio.src=LIST[i].src;$("slNow").textContent=(i+1)+" of "+LIST.length+": "+LIST[i].title;
+ audio.play().catch(function(){stop("Could not play this briefing")})}
+function next(){gap=true;$("slNow").textContent="Short break...";wait=setTimeout(function(){play(idx+1)},GAP)}
+audio.onended=next;
+audio.onerror=function(){if(playing)next()};
+if(LIST.length){$("slPromo").hidden=false;
+ $("slPromo").onclick=function(){if(playing)return stop("Paused");
+  if(gap)return play(idx+1);
+  if(audio.getAttribute("src")){playing=true;label();$("slNow").textContent=(idx+1)+" of "+LIST.length+": "+LIST[idx].title;audio.play()}else play(idx)};
+ $("slNext").onclick=function(){play(idx+1)}}
+})();
+</script>
+<!-- SL-AUDIO END --></body></html>
