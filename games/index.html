@@ -72,7 +72,11 @@ var SONGS=[
 ["Beethoven: Fur Elise",.5,"A2","E5:.5 D#5:.5 E5:.5 D#5:.5 E5:.5 B4:.5 D5:.5 C5:.5 A4:1.5 C4:.5 E4:.5 A4:.5 B4:1.5 E4:.5 G#4:.5 B4:.5 C5:1.5 E4:.5 E5:.5 D#5:.5 E5:.5 D#5:.5 E5:.5 B4:.5 D5:.5 C5:.5 A4:1.5 C4:.5 E4:.5 A4:.5 B4:1.5 E4:.5 C5:.5 B4:.5 A4:2"],
 ["Newton hymn tune: Amazing Grace",.65,"G2","D4 G4:2 B4:.5 G4:.5 B4:2 A4 G4:2 E4 D4:2 D4 G4:2 B4:.5 G4:.5 B4:2 A4 D5:3"],
 ["Shaker tune: Simple Gifts",.55,"F2","C4:.5 C4:.5 F4 F4:.5 G4:.5 A4:.5 F4:.5 A4:.5 A#4:.5 C5 C5:.5 A#4:.5 A4 G4:.5 F4:.5 G4 G4 G4 G4 G4:.5 E4:.5 C4:.5 E4:.5 G4:.5 E4:.5 F4:2"],
-["French round: Frere Jacques",.5,"C3","C4 D4 E4 C4 C4 D4 E4 C4 E4 F4 G4:2 E4 F4 G4:2 G4:.5 A4:.5 G4:.5 F4:.5 E4 C4 G4:.5 A4:.5 G4:.5 F4:.5 E4 C4 C4 G3 C4:2 C4 G3 C4:2"]
+["French round: Frere Jacques",.5,"C3","C4 D4 E4 C4 C4 D4 E4 C4 E4 F4 G4:2 E4 F4 G4:2 G4:.5 A4:.5 G4:.5 F4:.5 E4 C4 G4:.5 A4:.5 G4:.5 F4:.5 E4 C4 C4 G3 C4:2 C4 G3 C4:2"],
+["Vivaldi: Spring (lively Baroque)",.45,"E3","E4:.5 G#4 G#4 G#4:.5 F#4:.25 E4:.25 B4:1.5 B4:.25 A4:.25 G#4 G#4 G#4:.5 F#4:.25 E4:.25 B4:1.5 B4:.25 A4:.25 G#4:.5 A4:.25 B4:.25 A4:.5 G#4:.5 F#4:2"],
+["Bach: Brandenburg No. 3 (lively Baroque)",.55,"G2","G5:.25 F#5:.25 G5:.5 D5:.25 C#5:.25 D5:.5 B4:.25 A4:.25 B4:.5 G4 D4:.5 G4:.25 A4:.25 B4:.5 G4:.25 B4:.25 D5:.5 B4:.25 D5:.25 G5:2"],
+["Bach: Badinerie (lively Baroque)",.5,"B2","B5:.75 D6:.25 B5:.25 F#5:.75 B5:.25 F#5:.25 D5:.75 F#5:.25 D5:.25 B4:1.5 F#4:.25 B4:.25 D5:.25 B4:.25 C#5:.25 B4:.25 C#5:.25 B4:.25 A#4:.25 C#5:.25 E5:.25 C#5:.25 D5:.5 B4:1.5"],
+["Handel: Hallelujah theme (lively Baroque)",.55,"D3","D5:1.5 A4:.5 B4:.5 A4:1.5 R D5:1.5 A4:.5 B4:.5 A4:1.5 R D5:.5 D5:.25 D5:.25 B4:.5 A4:.5 R D5:.5 D5:.25 D5:.25 B4:.5 A4:.5 R:2"]
 ];
 var S={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
 function freq(n){var m=n.match(/^([A-G])(#?)(\d)$/);return 440*Math.pow(2,((+m[3]+1)*12+S[m[1]]+(m[2]?1:0)-69)/12)}
