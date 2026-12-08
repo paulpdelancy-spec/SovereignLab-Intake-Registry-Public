@@ -1,0 +1,809 @@
+{
+  "month": "2026-12",
+  "generated": "2026-12-07T18:26:14",
+  "method_version": 1,
+  "data_source": "World Bank (live)",
+  "tiers": [
+    {
+      "id": "listing",
+      "name": "Listing",
+      "slots": "Up to 10 advertisers per digest",
+      "includes": [
+        "One-line text listing in the Offers Digest",
+        "Link with click count reported to you"
+      ]
+    },
+    {
+      "id": "standard",
+      "name": "Standard",
+      "slots": "Up to 5 advertisers per digest",
+      "includes": [
+        "Mid-digest block: headline, two lines, link",
+        "Impressions and clicks reported to you"
+      ]
+    },
+    {
+      "id": "featured",
+      "name": "Featured",
+      "slots": "Up to 3 advertisers per digest",
+      "includes": [
+        "Top-of-digest block: headline, short text, link",
+        "Named in the game's sponsor offers panel",
+        "Impressions and clicks reported to you"
+      ]
+    },
+    {
+      "id": "exclusive",
+      "name": "Exclusive",
+      "slots": "One advertiser per market",
+      "includes": [
+        "Sole sponsor of the market's Offers Digest all month",
+        "Top placement in the game's sponsor offers panel",
+        "Impressions and clicks reported to you"
+      ]
+    }
+  ],
+  "markets": [
+    {
+      "code": "AU",
+      "name": "Australia",
+      "audience": "Fewer than 100 opted-in subscribers (launching)",
+      "data_quality": "Estimated from public benchmarks (launch pricing)",
+      "launch_rate": true,
+      "economy": {
+        "gdp_pc_ppp_usd": 71934,
+        "gdp_year": "2025",
+        "inflation_pct": 2.9,
+        "growth_pct": 1.4,
+        "condition": "slowing"
+      },
+      "tiers": [
+        {
+          "id": "listing",
+          "name": "Listing",
+          "price_usd": 5
+        },
+        {
+          "id": "standard",
+          "name": "Standard",
+          "price_usd": 10
+        },
+        {
+          "id": "featured",
+          "name": "Featured",
+          "price_usd": 20
+        },
+        {
+          "id": "exclusive",
+          "name": "Exclusive",
+          "price_usd": 55
+        }
+      ]
+    },
+    {
+      "code": "BD",
+      "name": "Bangladesh",
+      "audience": "Fewer than 100 opted-in subscribers (launching)",
+      "data_quality": "Estimated from public benchmarks (launch pricing)",
+      "launch_rate": true,
+      "economy": {
+        "gdp_pc_ppp_usd": 10154,
+        "gdp_year": "2025",
+        "inflation_pct": 8.8,
+        "growth_pct": 3.5,
+        "condition": "high inflation"
+      },
+      "tiers": [
+        {
+          "id": "listing",
+          "name": "Listing",
+          "price_usd": 5
+        },
+        {
+          "id": "standard",
+          "name": "Standard",
+          "price_usd": 10
+        },
+        {
+          "id": "featured",
+          "name": "Featured",
+          "price_usd": 15
+        },
+        {
+          "id": "exclusive",
+          "name": "Exclusive",
+          "price_usd": 25
+        }
+      ]
+    },
+    {
+      "code": "BR",
+      "name": "Brazil",
+      "audience": "Fewer than 100 opted-in subscribers (launching)",
+      "data_quality": "Estimated from public benchmarks (launch pricing)",
+      "launch_rate": true,
+      "economy": {
+        "gdp_pc_ppp_usd": 23433,
+        "gdp_year": "2025",
+        "inflation_pct": 5.0,
+        "growth_pct": 2.3,
+        "condition": "expanding"
+      },
+      "tiers": [
+        {
+          "id": "listing",
+          "name": "Listing",
+          "price_usd": 5
+        },
+        {
+          "id": "standard",
+          "name": "Standard",
+          "price_usd": 10
+        },
+        {
+          "id": "featured",
+          "name": "Featured",
+          "price_usd": 15
+        },
+        {
+          "id": "exclusive",
+          "name": "Exclusive",
+          "price_usd": 25
+        }
+      ]
+    },
+    {
+      "code": "CA",
+      "name": "Canada",
+      "audience": "Fewer than 100 opted-in subscribers (launching)",
+      "data_quality": "Estimated from public benchmarks (launch pricing)",
+      "launch_rate": true,
+      "economy": {
+        "gdp_pc_ppp_usd": 66746,
+        "gdp_year": "2025",
+        "inflation_pct": 2.1,
+        "growth_pct": 1.7,
+        "condition": "expanding"
+      },
+      "tiers": [
+        {
+          "id": "listing",
+          "name": "Listing",
+          "price_usd": 5
+        },
+        {
+          "id": "standard",
+          "name": "Standard",
+          "price_usd": 10
+        },
+        {
+          "id": "featured",
+          "name": "Featured",
+          "price_usd": 20
+        },
+        {
+          "id": "exclusive",
+          "name": "Exclusive",
+          "price_usd": 50
+        }
+      ]
+    },
+    {
+      "code": "EG",
+      "name": "Egypt",
+      "audience": "Fewer than 100 opted-in subscribers (launching)",
+      "data_quality": "Estimated from public benchmarks (launch pricing)",
+      "launch_rate": true,
+      "economy": {
+        "gdp_pc_ppp_usd": 20204,
+        "gdp_year": "2025",
+        "inflation_pct": 14.1,
+        "growth_pct": 4.4,
+        "condition": "high inflation"
+      },
+      "tiers": [
+        {
+          "id": "listing",
+          "name": "Listing",
+          "price_usd": 5
+        },
+        {
+          "id": "standard",
+          "name": "Standard",
+          "price_usd": 10
+        },
+        {
+          "id": "featured",
+          "name": "Featured",
+          "price_usd": 15
+        },
+        {
+          "id": "exclusive",
+          "name": "Exclusive",
+          "price_usd": 25
+        }
+      ]
+    },
+    {
+      "code": "FR",
+      "name": "France",
+      "audience": "Fewer than 100 opted-in subscribers (launching)",
+      "data_quality": "Estimated from public benchmarks (launch pricing)",
+      "launch_rate": true,
+      "economy": {
+        "gdp_pc_ppp_usd": 63975,
+        "gdp_year": "2025",
+        "inflation_pct": 0.9,
+        "growth_pct": 0.8,
+        "condition": "slowing"
+      },
+      "tiers": [
+        {
+          "id": "listing",
+          "name": "Listing",
+          "price_usd": 5
+        },
+        {
+          "id": "standard",
+          "name": "Standard",
+          "price_usd": 10
+        },
+        {
+          "id": "featured",
+          "name": "Featured",
+          "price_usd": 20
+        },
+        {
+          "id": "exclusive",
+          "name": "Exclusive",
+          "price_usd": 50
+        }
+      ]
+    },
+    {
+      "code": "DE",
+      "name": "Germany",
+      "audience": "Fewer than 100 opted-in subscribers (launching)",
+      "data_quality": "Estimated from public benchmarks (launch pricing)",
+      "launch_rate": true,
+      "economy": {
+        "gdp_pc_ppp_usd": 75407,
+        "gdp_year": "2025",
+        "inflation_pct": 2.2,
+        "growth_pct": 0.2,
+        "condition": "slowing"
+      },
+      "tiers": [
+        {
+          "id": "listing",
+          "name": "Listing",
+          "price_usd": 5
+        },
+        {
+          "id": "standard",
+          "name": "Standard",
+          "price_usd": 10
+        },
+        {
+          "id": "featured",
+          "name": "Featured",
+          "price_usd": 20
+        },
+        {
+          "id": "exclusive",
+          "name": "Exclusive",
+          "price_usd": 55
+        }
+      ]
+    },
+    {
+      "code": "IN",
+      "name": "India",
+      "audience": "Fewer than 100 opted-in subscribers (launching)",
+      "data_quality": "Estimated from public benchmarks (launch pricing)",
+      "launch_rate": true,
+      "economy": {
+        "gdp_pc_ppp_usd": 11748,
+        "gdp_year": "2025",
+        "inflation_pct": 2.4,
+        "growth_pct": 7.6,
+        "condition": "expanding"
+      },
+      "tiers": [
+        {
+          "id": "listing",
+          "name": "Listing",
+          "price_usd": 5
+        },
+        {
+          "id": "standard",
+          "name": "Standard",
+          "price_usd": 10
+        },
+        {
+          "id": "featured",
+          "name": "Featured",
+          "price_usd": 15
+        },
+        {
+          "id": "exclusive",
+          "name": "Exclusive",
+          "price_usd": 25
+        }
+      ]
+    },
+    {
+      "code": "ID",
+      "name": "Indonesia",
+      "audience": "Fewer than 100 opted-in subscribers (launching)",
+      "data_quality": "Estimated from public benchmarks (launch pricing)",
+      "launch_rate": true,
+      "economy": {
+        "gdp_pc_ppp_usd": 17660,
+        "gdp_year": "2025",
+        "inflation_pct": 1.9,
+        "growth_pct": 5.1,
+        "condition": "expanding"
+      },
+      "tiers": [
+        {
+          "id": "listing",
+          "name": "Listing",
+          "price_usd": 5
+        },
+        {
+          "id": "standard",
+          "name": "Standard",
+          "price_usd": 10
+        },
+        {
+          "id": "featured",
+          "name": "Featured",
+          "price_usd": 15
+        },
+        {
+          "id": "exclusive",
+          "name": "Exclusive",
+          "price_usd": 25
+        }
+      ]
+    },
+    {
+      "code": "JP",
+      "name": "Japan",
+      "audience": "Fewer than 100 opted-in subscribers (launching)",
+      "data_quality": "Estimated from public benchmarks (launch pricing)",
+      "launch_rate": true,
+      "economy": {
+        "gdp_pc_ppp_usd": 55422,
+        "gdp_year": "2025",
+        "inflation_pct": 3.2,
+        "growth_pct": 1.2,
+        "condition": "slowing"
+      },
+      "tiers": [
+        {
+          "id": "listing",
+          "name": "Listing",
+          "price_usd": 5
+        },
+        {
+          "id": "standard",
+          "name": "Standard",
+          "price_usd": 10
+        },
+        {
+          "id": "featured",
+          "name": "Featured",
+          "price_usd": 15
+        },
+        {
+          "id": "exclusive",
+          "name": "Exclusive",
+          "price_usd": 45
+        }
+      ]
+    },
+    {
+      "code": "KE",
+      "name": "Kenya",
+      "audience": "Fewer than 100 opted-in subscribers (launching)",
+      "data_quality": "Estimated from public benchmarks (launch pricing)",
+      "launch_rate": true,
+      "economy": {
+        "gdp_pc_ppp_usd": 7016,
+        "gdp_year": "2025",
+        "inflation_pct": 4.1,
+        "growth_pct": 4.6,
+        "condition": "expanding"
+      },
+      "tiers": [
+        {
+          "id": "listing",
+          "name": "Listing",
+          "price_usd": 5
+        },
+        {
+          "id": "standard",
+          "name": "Standard",
+          "price_usd": 10
+        },
+        {
+          "id": "featured",
+          "name": "Featured",
+          "price_usd": 15
+        },
+        {
+          "id": "exclusive",
+          "name": "Exclusive",
+          "price_usd": 25
+        }
+      ]
+    },
+    {
+      "code": "MX",
+      "name": "Mexico",
+      "audience": "Fewer than 100 opted-in subscribers (launching)",
+      "data_quality": "Estimated from public benchmarks (launch pricing)",
+      "launch_rate": true,
+      "economy": {
+        "gdp_pc_ppp_usd": 25868,
+        "gdp_year": "2025",
+        "inflation_pct": 3.8,
+        "growth_pct": 0.6,
+        "condition": "slowing"
+      },
+      "tiers": [
+        {
+          "id": "listing",
+          "name": "Listing",
+          "price_usd": 5
+        },
+        {
+          "id": "standard",
+          "name": "Standard",
+          "price_usd": 10
+        },
+        {
+          "id": "featured",
+          "name": "Featured",
+          "price_usd": 15
+        },
+        {
+          "id": "exclusive",
+          "name": "Exclusive",
+          "price_usd": 25
+        }
+      ]
+    },
+    {
+      "code": "NL",
+      "name": "Netherlands",
+      "audience": "Fewer than 100 opted-in subscribers (launching)",
+      "data_quality": "Estimated from public benchmarks (launch pricing)",
+      "launch_rate": true,
+      "economy": {
+        "gdp_pc_ppp_usd": 87320,
+        "gdp_year": "2025",
+        "inflation_pct": 3.2,
+        "growth_pct": 1.8,
+        "condition": "expanding"
+      },
+      "tiers": [
+        {
+          "id": "listing",
+          "name": "Listing",
+          "price_usd": 5
+        },
+        {
+          "id": "standard",
+          "name": "Standard",
+          "price_usd": 10
+        },
+        {
+          "id": "featured",
+          "name": "Featured",
+          "price_usd": 20
+        },
+        {
+          "id": "exclusive",
+          "name": "Exclusive",
+          "price_usd": 60
+        }
+      ]
+    },
+    {
+      "code": "NG",
+      "name": "Nigeria",
+      "audience": "Fewer than 100 opted-in subscribers (launching)",
+      "data_quality": "Estimated from public benchmarks (launch pricing)",
+      "launch_rate": true,
+      "economy": {
+        "gdp_pc_ppp_usd": 9532,
+        "gdp_year": "2025",
+        "inflation_pct": 23.0,
+        "growth_pct": 4.0,
+        "condition": "high inflation"
+      },
+      "tiers": [
+        {
+          "id": "listing",
+          "name": "Listing",
+          "price_usd": 5
+        },
+        {
+          "id": "standard",
+          "name": "Standard",
+          "price_usd": 10
+        },
+        {
+          "id": "featured",
+          "name": "Featured",
+          "price_usd": 15
+        },
+        {
+          "id": "exclusive",
+          "name": "Exclusive",
+          "price_usd": 25
+        }
+      ]
+    },
+    {
+      "code": "SA",
+      "name": "Saudi Arabia",
+      "audience": "Fewer than 100 opted-in subscribers (launching)",
+      "data_quality": "Estimated from public benchmarks (launch pricing)",
+      "launch_rate": true,
+      "economy": {
+        "gdp_pc_ppp_usd": 73784,
+        "gdp_year": "2025",
+        "inflation_pct": 2.0,
+        "growth_pct": 4.5,
+        "condition": "expanding"
+      },
+      "tiers": [
+        {
+          "id": "listing",
+          "name": "Listing",
+          "price_usd": 5
+        },
+        {
+          "id": "standard",
+          "name": "Standard",
+          "price_usd": 10
+        },
+        {
+          "id": "featured",
+          "name": "Featured",
+          "price_usd": 20
+        },
+        {
+          "id": "exclusive",
+          "name": "Exclusive",
+          "price_usd": 55
+        }
+      ]
+    },
+    {
+      "code": "ZA",
+      "name": "South Africa",
+      "audience": "Fewer than 100 opted-in subscribers (launching)",
+      "data_quality": "Estimated from public benchmarks (launch pricing)",
+      "launch_rate": true,
+      "economy": {
+        "gdp_pc_ppp_usd": 15906,
+        "gdp_year": "2025",
+        "inflation_pct": 3.2,
+        "growth_pct": 1.1,
+        "condition": "slowing"
+      },
+      "tiers": [
+        {
+          "id": "listing",
+          "name": "Listing",
+          "price_usd": 5
+        },
+        {
+          "id": "standard",
+          "name": "Standard",
+          "price_usd": 10
+        },
+        {
+          "id": "featured",
+          "name": "Featured",
+          "price_usd": 15
+        },
+        {
+          "id": "exclusive",
+          "name": "Exclusive",
+          "price_usd": 25
+        }
+      ]
+    },
+    {
+      "code": "KR",
+      "name": "South Korea",
+      "audience": "Fewer than 100 opted-in subscribers (launching)",
+      "data_quality": "Estimated from public benchmarks (launch pricing)",
+      "launch_rate": true,
+      "economy": {
+        "gdp_pc_ppp_usd": 63125,
+        "gdp_year": "2025",
+        "inflation_pct": 2.1,
+        "growth_pct": 1.0,
+        "condition": "slowing"
+      },
+      "tiers": [
+        {
+          "id": "listing",
+          "name": "Listing",
+          "price_usd": 5
+        },
+        {
+          "id": "standard",
+          "name": "Standard",
+          "price_usd": 10
+        },
+        {
+          "id": "featured",
+          "name": "Featured",
+          "price_usd": 15
+        },
+        {
+          "id": "exclusive",
+          "name": "Exclusive",
+          "price_usd": 45
+        }
+      ]
+    },
+    {
+      "code": "ES",
+      "name": "Spain",
+      "audience": "Fewer than 100 opted-in subscribers (launching)",
+      "data_quality": "Estimated from public benchmarks (launch pricing)",
+      "launch_rate": true,
+      "economy": {
+        "gdp_pc_ppp_usd": 59868,
+        "gdp_year": "2025",
+        "inflation_pct": 2.7,
+        "growth_pct": 2.8,
+        "condition": "expanding"
+      },
+      "tiers": [
+        {
+          "id": "listing",
+          "name": "Listing",
+          "price_usd": 5
+        },
+        {
+          "id": "standard",
+          "name": "Standard",
+          "price_usd": 10
+        },
+        {
+          "id": "featured",
+          "name": "Featured",
+          "price_usd": 15
+        },
+        {
+          "id": "exclusive",
+          "name": "Exclusive",
+          "price_usd": 45
+        }
+      ]
+    },
+    {
+      "code": "GB",
+      "name": "United Kingdom",
+      "audience": "Fewer than 100 opted-in subscribers (launching)",
+      "data_quality": "Estimated from public benchmarks (launch pricing)",
+      "launch_rate": true,
+      "economy": {
+        "gdp_pc_ppp_usd": 64606,
+        "gdp_year": "2025",
+        "inflation_pct": 3.9,
+        "growth_pct": 1.4,
+        "condition": "slowing"
+      },
+      "tiers": [
+        {
+          "id": "listing",
+          "name": "Listing",
+          "price_usd": 5
+        },
+        {
+          "id": "standard",
+          "name": "Standard",
+          "price_usd": 10
+        },
+        {
+          "id": "featured",
+          "name": "Featured",
+          "price_usd": 20
+        },
+        {
+          "id": "exclusive",
+          "name": "Exclusive",
+          "price_usd": 50
+        }
+      ]
+    },
+    {
+      "code": "US",
+      "name": "United States",
+      "audience": "Fewer than 100 opted-in subscribers (launching)",
+      "data_quality": "Estimated from public benchmarks (launch pricing)",
+      "launch_rate": true,
+      "economy": {
+        "gdp_pc_ppp_usd": 90027,
+        "gdp_year": "2025",
+        "inflation_pct": 2.9,
+        "growth_pct": 2.2,
+        "condition": "expanding"
+      },
+      "tiers": [
+        {
+          "id": "listing",
+          "name": "Listing",
+          "price_usd": 5
+        },
+        {
+          "id": "standard",
+          "name": "Standard",
+          "price_usd": 10
+        },
+        {
+          "id": "featured",
+          "name": "Featured",
+          "price_usd": 20
+        },
+        {
+          "id": "exclusive",
+          "name": "Exclusive",
+          "price_usd": 60
+        }
+      ]
+    },
+    {
+      "code": "GLOBAL",
+      "name": "Worldwide (all other markets)",
+      "audience": "Fewer than 100 opted-in subscribers (launching)",
+      "data_quality": "Estimated from public benchmarks (launch pricing)",
+      "launch_rate": true,
+      "economy": {
+        "gdp_pc_ppp_usd": 25704,
+        "gdp_year": "2025",
+        "inflation_pct": 3.0,
+        "growth_pct": 2.9,
+        "condition": "expanding"
+      },
+      "tiers": [
+        {
+          "id": "listing",
+          "name": "Listing",
+          "price_usd": 5
+        },
+        {
+          "id": "standard",
+          "name": "Standard",
+          "price_usd": 10
+        },
+        {
+          "id": "featured",
+          "name": "Featured",
+          "price_usd": 15
+        },
+        {
+          "id": "exclusive",
+          "name": "Exclusive",
+          "price_usd": 25
+        }
+      ]
+    }
+  ],
+  "monthly_move_cap_pct": 15,
+  "price_lock_months": 3,
+  "sends_per_month": 4,
+  "launch_audience": 100,
+  "contact_url": ""
+}
