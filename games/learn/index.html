@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="copyright" content="(c) 2026 SovereignLab. All rights reserved.">
+<meta name="robots" content="index,follow">
+<title>Learn to read - SovereignLab</title>
+<style>
+:root{--bg:#0f1720;--card:#18232f;--ink:#e8eef4;--mut:#9fb0c0;--acc:#4cc2a1;--line:#2a3a4a;--warn:#e8a33d}
+@media (prefers-color-scheme:light){:root{--bg:#f6f4ee;--card:#fff;--ink:#16202b;--mut:#566474;--acc:#17806a;--line:#d8d4c8;--warn:#a86a00}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+main{max-width:860px;margin:0 auto;padding:16px}h1{font-size:1.45rem;margin:.2em 0}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+button:hover,select:hover{border-color:var(--acc)}button.on{background:var(--acc);color:#04201a;border-color:var(--acc);font-weight:700}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs button{flex:1 1 110px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:10px;margin:14px 0}
+.grid button{font-size:2.1rem;padding:14px 6px;line-height:1.2}.child .grid button{font-size:2.8rem;padding:20px 6px}
+.grid small{display:block;font-size:.7rem;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+.word{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.word .e{font-size:2.2rem}.child .word .e{font-size:3.4rem}
+.word .w{font-size:2rem;font-weight:600}.child .word .w{font-size:2.6rem}.mut{color:var(--mut);font-size:.9rem}
+.note{border:1px solid var(--warn);border-radius:10px;padding:10px 12px;color:var(--warn);font-size:.9rem;margin:12px 0}
+.verse{font-size:1.5rem;line-height:1.6}.child .verse{font-size:1.9rem}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:14px;max-width:96vw}
+dialog::backdrop{background:rgba(0,0,0,.6)}canvas{touch-action:none;background:var(--bg);border:1px dashed var(--line);border-radius:10px;max-width:100%}
+.opts{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.opts button{flex:1 1 120px;font-size:1.6rem;padding:16px}
+.ok{color:var(--acc)}.bad{color:var(--warn)}footer{color:var(--mut);font-size:.8rem;margin:24px 0}
+</style></head><body><main>
+<h1>📖 Learn to read</h1>
+<p class="mut">Tap to listen. Tap again to repeat. Practise at your own pace, at any age.</p>
+<div class="bar">
+ <label>🌍 <select id="lang" aria-label="Language"></select></label>
+ <button id="mchild" type="button">🧒 Child</button>
+ <button id="madult" type="button">🧑 Teen / Adult</button>
+ <button id="share" type="button">🔗 Share</button>
+</div>
+<div class="tabs" id="tabs"></div>
+<div id="voicenote" class="note" hidden>This device has no voice for this language. You can still read and trace. Ask someone to read it aloud with you.</div>
+<section id="view"></section>
+<div class="note">A learning aid, not a replacement for a teacher. Lessons are prepared with computer help and are being checked by native speakers; if you see a mistake, please tell us. This page collects nothing about you.</div>
+<footer>&copy; 2026 SovereignLab. For personal learning. Scripture texts are shown with their translation and licence.</footer>
+<dialog id="dlg"><div class="bar"><strong id="dlgt"></strong><button id="clr" type="button">Clear</button><button id="cls" type="button">Close</button></div><canvas id="cv" width="320" height="320"></canvas></dialog>
+</main>
+<script type="application/json" id="data">{"langs": [{"code": "en", "name": "English", "tag": "en-US", "rtl": false, "letters": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"], "words": [["mother", "mother", "👩"], ["father", "father", "👨"], ["water", "water", "💧"], ["bread", "bread", "🍞"], ["house", "house", "🏠"], ["friend", "friend", "🤝"], ["work", "work", "💼"], ["money", "money", "💰"]], "sents": [["I drink water.", "I drink water."], ["My mother is at home.", "My mother is at home."], ["I work every day.", "I work every day."]]}, {"code": "es", "name": "Español", "tag": "es-ES", "rtl": false, "letters": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "Ñ", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"], "words": [["madre", "mother", "👩"], ["padre", "father", "👨"], ["agua", "water", "💧"], ["pan", "bread", "🍞"], ["casa", "house", "🏠"], ["amigo", "friend", "🤝"], ["trabajo", "work", "💼"], ["dinero", "money", "💰"]], "sents": [["Bebo agua.", "I drink water."], ["Mi madre está en casa.", "My mother is at home."], ["Trabajo todos los días.", "I work every day."]]}, {"code": "hi", "name": "हिन्दी", "tag": "hi-IN", "rtl": false, "letters": ["अ", "आ", "इ", "ई", "उ", "ऊ", "ए", "ऐ", "ओ", "औ", "क", "ख", "ग", "घ", "ङ", "च", "छ", "ज", "झ", "ञ", "ट", "ठ", "ड", "ढ", "ण", "त", "थ", "द", "ध", "न", "प", "फ", "ब", "भ", "म", "य", "र", "ल", "व", "श", "ष", "स", "ह"], "words": [["माँ", "mother", "👩"], ["पिता", "father", "👨"], ["पानी", "water", "💧"], ["रोटी", "bread", "🍞"], ["घर", "house", "🏠"], ["दोस्त", "friend", "🤝"], ["काम", "work", "💼"], ["पैसा", "money", "💰"]], "sents": [["मुझे पानी चाहिए।", "I need water."], ["मेरी माँ घर पर है।", "My mother is at home."], ["हम हर दिन काम करते हैं।", "We work every day."]]}, {"code": "ar", "name": "العربية", "tag": "ar-SA", "rtl": true, "letters": ["ا", "ب", "ت", "ث", "ج", "ح", "خ", "د", "ذ", "ر", "ز", "س", "ش", "ص", "ض", "ط", "ظ", "ع", "غ", "ف", "ق", "ك", "ل", "م", "ن", "ه", "و", "ي"], "words": [["أم", "mother", "👩"], ["أب", "father", "👨"], ["ماء", "water", "💧"], ["خبز", "bread", "🍞"], ["بيت", "house", "🏠"], ["صديق", "friend", "🤝"], ["عمل", "work", "💼"], ["مال", "money", "💰"]], "sents": [["أشرب الماء.", "I drink water."], ["أمي في البيت.", "My mother is at home."], ["أعمل كل يوم.", "I work every day."]]}, {"code": "zh", "name": "中文（简体）", "tag": "zh-CN", "rtl": false, "letters": ["一|one", "二|two", "三|three", "人|person", "大|big", "小|small", "口|mouth", "日|sun, day", "月|moon, month", "水|water", "火|fire", "山|mountain", "木|tree"], "words": [["妈妈", "mother", "👩"], ["爸爸", "father", "👨"], ["水", "water", "💧"], ["面包", "bread", "🍞"], ["家", "house, home", "🏠"], ["朋友", "friend", "🤝"], ["工作", "work", "💼"], ["钱", "money", "💰"]], "sents": [["我喝水。", "I drink water."], ["我妈妈在家。", "My mother is at home."], ["我每天工作。", "I work every day."]]}, {"code": "pt", "name": "Português", "tag": "pt-BR", "rtl": false, "letters": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"], "words": [["mãe", "mother", "👩"], ["pai", "father", "👨"], ["água", "water", "💧"], ["pão", "bread", "🍞"], ["casa", "house", "🏠"], ["amigo", "friend", "🤝"], ["trabalho", "work", "💼"], ["dinheiro", "money", "💰"]], "sents": [["Eu bebo água.", "I drink water."], ["Minha mãe está em casa.", "My mother is at home."], ["Eu trabalho todos os dias.", "I work every day."]]}, {"code": "fr", "name": "Français", "tag": "fr-FR", "rtl": false, "letters": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"], "words": [["mère", "mother", "👩"], ["père", "father", "👨"], ["eau", "water", "💧"], ["pain", "bread", "🍞"], ["maison", "house", "🏠"], ["ami", "friend", "🤝"], ["travail", "work", "💼"], ["argent", "money", "💰"]], "sents": [["Je bois de l'eau.", "I drink water."], ["Ma mère est à la maison.", "My mother is at home."], ["Je travaille tous les jours.", "I work every day."]]}, {"code": "bn", "name": "বাংলা", "tag": "bn-BD", "rtl": false, "letters": ["অ", "আ", "ই", "ঈ", "উ", "ঊ", "ঋ", "এ", "ঐ", "ও", "ঔ", "ক", "খ", "গ", "ঘ", "ঙ", "চ", "ছ", "জ", "ঝ", "ঞ", "ট", "ঠ", "ড", "ঢ", "ণ", "ত", "থ", "দ", "ধ", "ন", "প", "ফ", "ব", "ভ", "ম", "য", "র", "ল", "শ", "ষ", "স", "হ"], "words": [["মা", "mother", "👩"], ["বাবা", "father", "👨"], ["পানি", "water", "💧"], ["রুটি", "bread", "🍞"], ["বাড়ি", "house", "🏠"], ["বন্ধু", "friend", "🤝"], ["কাজ", "work", "💼"], ["টাকা", "money", "💰"]], "sents": [["আমি পানি খাই।", "I drink water."], ["আমার মা বাড়িতে আছেন।", "My mother is at home."], ["আমি প্রতিদিন কাজ করি।", "I work every day."]]}, {"code": "ru", "name": "Русский", "tag": "ru-RU", "rtl": false, "letters": ["А", "Б", "В", "Г", "Д", "Е", "Ё", "Ж", "З", "И", "Й", "К", "Л", "М", "Н", "О", "П", "Р", "С", "Т", "У", "Ф", "Х", "Ц", "Ч", "Ш", "Щ", "Ъ", "Ы", "Ь", "Э", "Ю", "Я"], "words": [["мама", "mother", "👩"], ["папа", "father", "👨"], ["вода", "water", "💧"], ["хлеб", "bread", "🍞"], ["дом", "house", "🏠"], ["друг", "friend", "🤝"], ["работа", "work", "💼"], ["деньги", "money", "💰"]], "sents": [["Я пью воду.", "I drink water."], ["Моя мама дома.", "My mother is at home."], ["Я работаю каждый день.", "I work every day."]]}, {"code": "id", "name": "Bahasa Indonesia", "tag": "id-ID", "rtl": false, "letters": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"], "words": [["ibu", "mother", "👩"], ["ayah", "father", "👨"], ["air", "water", "💧"], ["roti", "bread", "🍞"], ["rumah", "house", "🏠"], ["teman", "friend", "🤝"], ["kerja", "work", "💼"], ["uang", "money", "💰"]], "sents": [["Saya minum air.", "I drink water."], ["Ibu saya ada di rumah.", "My mother is at home."], ["Saya bekerja setiap hari.", "I work every day."]]}, {"code": "de", "name": "Deutsch", "tag": "de-DE", "rtl": false, "letters": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z", "Ä", "Ö", "Ü", "ß"], "words": [["Mutter", "mother", "👩"], ["Vater", "father", "👨"], ["Wasser", "water", "💧"], ["Brot", "bread", "🍞"], ["Haus", "house", "🏠"], ["Freund", "friend", "🤝"], ["Arbeit", "work", "💼"], ["Geld", "money", "💰"]], "sents": [["Ich trinke Wasser.", "I drink water."], ["Meine Mutter ist zu Hause.", "My mother is at home."], ["Ich arbeite jeden Tag.", "I work every day."]]}, {"code": "ja", "name": "日本語", "tag": "ja-JP", "rtl": false, "letters": ["あ|a", "い|i", "う|u", "え|e", "お|o", "か|ka", "き|ki", "く|ku", "け|ke", "こ|ko", "さ|sa", "し|shi", "す|su", "せ|se", "そ|so", "た|ta", "ち|chi", "つ|tsu", "て|te", "と|to", "な|na", "に|ni", "ぬ|nu", "ね|ne", "の|no", "は|ha", "ひ|hi", "ふ|fu", "へ|he", "ほ|ho", "ま|ma", "み|mi", "む|mu", "め|me", "も|mo", "や|ya", "ゆ|yu", "よ|yo", "ら|ra", "り|ri", "る|ru", "れ|re", "ろ|ro", "わ|wa", "を|wo", "ん|n"], "words": [["おかあさん", "mother", "👩"], ["おとうさん", "father", "👨"], ["みず", "water", "💧"], ["パン", "bread", "🍞"], ["いえ", "house", "🏠"], ["ともだち", "friend", "🤝"], ["しごと", "work", "💼"], ["おかね", "money", "💰"]], "sents": [["みずをのみます。", "I drink water."], ["おかあさんはいえにいます。", "My mother is at home."], ["まいにちはたらきます。", "I work every day."]]}, {"code": "ko", "name": "한국어", "tag": "ko-KR", "rtl": false, "letters": ["가|ga", "나|na", "다|da", "라|ra", "마|ma", "바|ba", "사|sa", "자|ja", "차|cha", "카|ka", "타|ta", "파|pa", "하|ha", "아|a", "야|ya", "어|eo", "여|yeo", "오|o", "요|yo", "우|u", "유|yu", "으|eu", "이|i"], "words": [["엄마", "mother", "👩"], ["아빠", "father", "👨"], ["물", "water", "💧"], ["빵", "bread", "🍞"], ["집", "house", "🏠"], ["친구", "friend", "🤝"], ["일", "work", "💼"], ["돈", "money", "💰"]], "sents": [["저는 물을 마셔요.", "I drink water."], ["엄마는 집에 있어요.", "My mother is at home."], ["저는 매일 일해요.", "I work every day."]]}, {"code": "nl", "name": "Nederlands", "tag": "nl-NL", "rtl": false, "letters": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"], "words": [["moeder", "mother", "👩"], ["vader", "father", "👨"], ["water", "water", "💧"], ["brood", "bread", "🍞"], ["huis", "house", "🏠"], ["vriend", "friend", "🤝"], ["werk", "work", "💼"], ["geld", "money", "💰"]], "sents": [["Ik drink water.", "I drink water."], ["Mijn moeder is thuis.", "My mother is at home."], ["Ik werk elke dag.", "I work every day."]]}], "verses": {"en": {"ref": "Psalm 46:1", "text": "God is our refuge and strength, a very present help in trouble.", "translation": "King James Version", "license": "Public domain", "source": ""}, "es": {"ref": "Salmo 46:2", "text": "Dios es nuestro amparo y fortaleza, nuestro pronto auxilio en las tribulaciones.", "translation": "Reina-Valera 1909", "license": "Public domain", "source": "https://www.blueletterbible.org/sample/rvr09/psa/46/1"}}}</script>
+<script>
+(function(){
+var D=JSON.parse(document.getElementById('data').textContent),L=D.langs,V=D.verses;
+var cur=L[0],mode='child',tab='letters',$=function(s){return document.querySelector(s)};
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+function voices(){try{return speechSynthesis.getVoices()||[]}catch(e){return[]}}
+function hasVoice(tag){var p=tag.slice(0,2).toLowerCase();return voices().some(function(v){return v.lang.toLowerCase().replace('_','-').indexOf(p)===0})}
+function speak(text){if(!('speechSynthesis' in window))return;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(text);u.lang=cur.tag;u.rate=mode==='child'?0.7:0.85;var p=cur.tag.slice(0,2).toLowerCase(),v=voices().filter(function(x){return x.lang.toLowerCase().replace('_','-').indexOf(p)===0})[0];if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+function checkVoice(){var none=!('speechSynthesis' in window);$('#voicenote').hidden=none?false:(voices().length===0||hasVoice(cur.tag))}
+if('speechSynthesis' in window){try{speechSynthesis.onvoiceschanged=checkVoice}catch(e){}}
+var sel=$('#lang');L.forEach(function(l,i){var o=el('option',null,l.name);o.value=l.code;sel.appendChild(o)});
+var tabs=[['letters','🔤 Letters'],['words','🧩 Words'],['sentences','💬 Sentences'],['verse','📜 Verse'],['practice','⭐ Practice']];
+tabs.forEach(function(t){var b=el('button',null,t[1]);b.type='button';b.dataset.t=t[0];b.onclick=function(){tab=t[0];render()};$('#tabs').appendChild(b)});
+function setLang(code){cur=L.filter(function(l){return l.code===code})[0]||L[0];sel.value=cur.code;document.documentElement.setAttribute('data-lang',cur.code);store('sl_lang',cur.code);try{history.replaceState(null,'','#'+cur.code)}catch(e){}checkVoice();render()}
+sel.onchange=function(){setLang(sel.value)};
+$('#mchild').onclick=function(){mode='child';store('sl_mode',mode);render()};
+$('#madult').onclick=function(){mode='adult';store('sl_mode',mode);render()};
+$('#share').onclick=function(){var u=location.href.split('#')[0]+'#'+cur.code,t='Learn to read in '+cur.name;if(navigator.share){navigator.share({title:t,url:u}).catch(function(){})}else{try{navigator.clipboard.writeText(u);this.textContent='✅ Link copied'}catch(e){prompt('Copy this link',u)}}};
+function dirAttr(n){if(cur.rtl)n.setAttribute('dir','rtl');else n.setAttribute('dir','ltr')}
+function trace(ch){var d=$('#dlg'),c=$('#cv'),x=c.getContext('2d');$('#dlgt').textContent='✏️ Trace it';
+ function bg(){x.clearRect(0,0,320,320);x.fillStyle='rgba(150,160,170,.35)';x.font='220px system-ui,"Noto Sans",sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(ch,160,170)}
+ bg();x.lineWidth=10;x.lineCap='round';x.strokeStyle='#4cc2a1';var on=false;
+ function pt(e){var r=c.getBoundingClientRect();return[(e.clientX-r.left)*320/r.width,(e.clientY-r.top)*320/r.height]}
+ c.onpointerdown=function(e){on=true;c.setPointerCapture(e.pointerId);var p=pt(e);x.beginPath();x.moveTo(p[0],p[1]);e.preventDefault()};
+ c.onpointermove=function(e){if(!on)return;var p=pt(e);x.lineTo(p[0],p[1]);x.stroke();e.preventDefault()};
+ c.onpointerup=function(){on=false};$('#clr').onclick=bg;$('#cls').onclick=function(){d.close()};
+ if(d.showModal)d.showModal();else d.setAttribute('open','')}
+function stars(){return parseInt(store('sl_stars_'+cur.code)||'0',10)||0}
+function render(){document.body.className=mode;$('#mchild').className=mode==='child'?'on':'';$('#madult').className=mode==='adult'?'on':'';
+ Array.prototype.forEach.call($('#tabs').children,function(b){b.className=b.dataset.t===tab?'on':''});
+ var v=$('#view');v.textContent='';
+ if(tab==='letters'){var g=el('div','grid');cur.letters.forEach(function(s){var p=s.split('|'),b=el('button',null,p[0]);b.type='button';dirAttr(b);if(p[1]){var sm=el('small',null,p[1]);b.appendChild(sm)}
+   b.onclick=function(){speak(p[0])};b.oncontextmenu=function(e){e.preventDefault();trace(p[0])};b.ondblclick=function(){trace(p[0])};g.appendChild(b)});
+  v.appendChild(el('p','mut',mode==='child'?'Tap a letter to hear it. Tap twice to trace it.':'Tap to hear. Double-tap (or press and hold on a computer: right-click) to trace.'));v.appendChild(g)}
+ if(tab==='words'){cur.words.forEach(function(w){var c=el('div','card word');var e=el('span','e',w[2]),t=el('span','w',w[0]);dirAttr(t);var m=el('span','mut',w[1]);
+   var s=el('button',null,'🔊');s.type='button';s.onclick=function(){speak(w[0])};var r=el('button',null,'✏️');r.type='button';r.onclick=function(){trace(w[0].charAt(0))};
+   c.appendChild(e);c.appendChild(t);c.appendChild(s);c.appendChild(r);c.appendChild(m);v.appendChild(c)})}
+ if(tab==='sentences'){cur.sents.forEach(function(s){var c=el('div','card'),t=el('div','verse',s[0]);dirAttr(t);var b=el('button',null,'🔊 Listen');b.type='button';b.onclick=function(){speak(s[0])};
+   var m=el('div','mut',s[1]);c.appendChild(t);c.appendChild(b);c.appendChild(m);v.appendChild(c)})}
+ if(tab==='verse'){var ve=V[cur.code],c=el('div','card');
+   if(ve){var r=el('div','mut',ve.ref+' · '+ve.translation+' · '+ve.license);var t=el('div','verse',ve.text);dirAttr(t);var b=el('button',null,'🔊 Listen');b.type='button';b.onclick=function(){speak(ve.text)};
+    c.appendChild(r);c.appendChild(t);c.appendChild(b);if(ve.source){var a=el('div','mut','Checked at: '+ve.source);c.appendChild(a)}}
+   else{c.appendChild(el('p',null,'A verse in this language is coming soon. We only show Scripture text whose licence we have checked.'))}
+   v.appendChild(c)}
+ if(tab==='practice'){practice(v)}}
+function practice(v){var c=el('div','card');v.appendChild(c);c.appendChild(el('p','mut','⭐ '+stars()+'   Listen, then choose the word you heard.'));
+ var ws=cur.words,ans=ws[Math.floor(Math.random()*ws.length)],pool=ws.filter(function(w){return w!==ans}).sort(function(){return Math.random()-.5}).slice(0,2),opts=pool.concat([ans]).sort(function(){return Math.random()-.5});
+ var l=el('button',null,'🔊 Listen');l.type='button';l.onclick=function(){speak(ans[0])};c.appendChild(l);var o=el('div','opts'),msg=el('p',null,'');
+ opts.forEach(function(w){var b=el('button',null,w[0]);b.type='button';dirAttr(b);b.onclick=function(){if(w===ans){store('sl_stars_'+cur.code,String(stars()+1));msg.className='ok';msg.textContent='✅ Yes! ⭐ '+stars();setTimeout(render,900)}else{msg.className='bad';msg.textContent='Try again 🙂'}};o.appendChild(b)});
+ c.appendChild(o);c.appendChild(msg);setTimeout(function(){speak(ans[0])},300)}
+var h=(location.hash||'').replace('#','')||store('sl_lang')||'en',m=store('sl_mode');if(m==='adult'||m==='child')mode=m;
+setLang(h);
+})();
+</script></body></html>
