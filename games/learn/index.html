@@ -33,6 +33,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}canvas{touch-action:none;background:v
  <button id="mchild" type="button">🧒 Child</button>
  <button id="madult" type="button">🧑 Teen / Adult</button>
  <button id="share" type="button">🔗 Share</button>
+ <a id="playlink" href="../words/" style="padding:10px 14px;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none;background:var(--card)">🎮 Word games</a>
 </div>
 <div class="tabs" id="tabs"></div>
 <div id="voicenote" class="note" hidden>This device has no voice for this language. You can still read and trace. Ask someone to read it aloud with you.</div>
@@ -56,7 +57,7 @@ if('speechSynthesis' in window){try{speechSynthesis.onvoiceschanged=checkVoice}c
 var sel=$('#lang');L.forEach(function(l,i){var o=el('option',null,l.name);o.value=l.code;sel.appendChild(o)});
 var tabs=[['letters','🔤 Letters'],['words','🧩 Words'],['sentences','💬 Sentences'],['verse','📜 Verse'],['practice','⭐ Practice']];
 tabs.forEach(function(t){var b=el('button',null,t[1]);b.type='button';b.dataset.t=t[0];b.onclick=function(){tab=t[0];render()};$('#tabs').appendChild(b)});
-function setLang(code){cur=L.filter(function(l){return l.code===code})[0]||L[0];sel.value=cur.code;document.documentElement.setAttribute('data-lang',cur.code);store('sl_lang',cur.code);try{history.replaceState(null,'','#'+cur.code)}catch(e){}checkVoice();render()}
+function setLang(code){cur=L.filter(function(l){return l.code===code})[0]||L[0];sel.value=cur.code;document.documentElement.setAttribute('data-lang',cur.code);store('sl_lang',cur.code);var pl=$('#playlink');if(pl)pl.href='../words/#'+cur.code;try{history.replaceState(null,'','#'+cur.code)}catch(e){}checkVoice();render()}
 sel.onchange=function(){setLang(sel.value)};
 $('#mchild').onclick=function(){mode='child';store('sl_mode',mode);render()};
 $('#madult').onclick=function(){mode='adult';store('sl_mode',mode);render()};
