@@ -1,0 +1,14 @@
+# SovereignLab daily reports
+
+Each day's first approved four-hour report, published free, with a short audio briefing when available. Automated from public sources and reviewed by a person. Not financial, legal or professional advice: verify before you act.
+
+| Date | Report | Audio |
+|---|---|---|
+| 2026-12-13 | [2026-12-13_2258_4h.md](reports/2026-12-13_2258_4h.md) | [listen](https://paulpdelancy-spec.github.io/SovereignLab-Intake-Registry-Public/daily/audio/SovereignLab_Briefing_2026-12-13.mp3) |
+
+## More from SovereignLab
+- [Community Board](https://paulpdelancy-spec.github.io/SovereignLab-Intake-Registry-Public/games/board/)
+- [Sign up for free reports](https://paulpdelancy-spec.github.io/SovereignLab-Intake-Registry-Public/SignUp_2Free_Reports.html)
+- [Games](https://paulpdelancy-spec.github.io/SovereignLab-Intake-Registry-Public/games/)
+- [Learn to read](https://paulpdelancy-spec.github.io/SovereignLab-Intake-Registry-Public/games/learn/)
+- [Learn to read and play games in your native language](https://paulpdelancy-spec.github.io/SovereignLab-Intake-Registry-Public/games/words/)
