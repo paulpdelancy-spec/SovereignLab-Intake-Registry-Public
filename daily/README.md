@@ -4,6 +4,7 @@ Each day's first approved four-hour report, published free, with a short audio b
 
 | Date | Report | Audio |
 |---|---|---|
+| 2026-12-15 | [2026-12-15_1058_4h.md](reports/2026-12-15_1058_4h.md) | [listen](https://paulpdelancy-spec.github.io/SovereignLab-Intake-Registry-Public/daily/audio/SovereignLab_Briefing_2026-12-15.mp3) |
 | 2026-12-13 | [2026-12-13_2258_4h.md](reports/2026-12-13_2258_4h.md) | [listen](https://paulpdelancy-spec.github.io/SovereignLab-Intake-Registry-Public/daily/audio/SovereignLab_Briefing_2026-12-13.mp3) |
 
 ## More from SovereignLab
