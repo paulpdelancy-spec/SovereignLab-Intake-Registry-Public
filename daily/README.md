@@ -14,6 +14,6 @@ Each day's first approved four-hour report (a six-hour report on days with no ap
 - [Community Board](https://paulpdelancy-spec.github.io/SovereignLab-Intake-Registry-Public/games/board/)
 - [Sign up for free reports](https://paulpdelancy-spec.github.io/SovereignLab-Intake-Registry-Public/SignUp_2Free_Reports.html)
 - [Games](https://paulpdelancy-spec.github.io/SovereignLab-Intake-Registry-Public/games/)
-- [Weekly games, in 14 languages](https://paulpdelancy-spec.github.io/SovereignLab-Intake-Registry-Public/games/weeks/2026-W50.html)
+- [Weekly games, in 14 languages](https://paulpdelancy-spec.github.io/SovereignLab-Intake-Registry-Public/games/weeks/2026-W52.html)
 - [Learn to read](https://paulpdelancy-spec.github.io/SovereignLab-Intake-Registry-Public/games/learn/)
 - [Learn to read and play games in your native language](https://paulpdelancy-spec.github.io/SovereignLab-Intake-Registry-Public/games/words/)
