@@ -9,7 +9,7 @@ Each day's first approved four-hour report (a six-hour report on days with no ap
 | 2026-12-18 | [2026-12-18_1700_6h.md](reports/2026-12-18_1700_6h.md) | [listen](https://paulpdelancy-spec.github.io/SovereignLab-Intake-Registry-Public/daily/audio/SovereignLab_Briefing_2026-12-18.mp3) |
 | 2026-12-17 | [2026-12-17_1100_6h.md](reports/2026-12-17_1100_6h.md) | [listen](https://paulpdelancy-spec.github.io/SovereignLab-Intake-Registry-Public/daily/audio/SovereignLab_Briefing_2026-12-17.mp3) |
 | 2026-12-16 | [2026-12-16_1458_4h.md](reports/2026-12-16_1458_4h.md) | [listen](https://paulpdelancy-spec.github.io/SovereignLab-Intake-Registry-Public/daily/audio/SovereignLab_Briefing_2026-12-16.mp3) |
-| 2026-12-15 | [2026-12-15_1058_4h.md](reports/2026-12-15_1058_4h.md) | [listen](https://paulpdelancy-spec.github.io/SovereignLab-Intake-Registry-Public/daily/audio/SovereignLab_Briefing_2026-12-15.mp3) |
+| 2026-12-15 | [2026-12-15_1058_4h.md](reports/2026-12-15_1058_4h.md) | |
 | 2026-12-13 | [2026-12-13_2258_4h.md](reports/2026-12-13_2258_4h.md) | |
 
 ## More from SovereignLab
