@@ -1,6 +1,14 @@
 {
   "weeks": [
     {
+      "id": "2026-W53",
+      "label": "Dec 28 - Jan 3, 2027",
+      "index": 156,
+      "stories": 214,
+      "published": "2026-12-27T19:30:06",
+      "locked": false
+    },
+    {
       "id": "2026-W52",
       "label": "Dec 21 - Dec 27, 2026",
       "index": 155,
