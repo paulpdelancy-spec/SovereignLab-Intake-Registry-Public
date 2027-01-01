@@ -1,6 +1,6 @@
 {
-  "month": "2026-12",
-  "generated": "2026-12-07T18:26:14",
+  "month": "2027-01",
+  "generated": "2026-12-31T23:16:58",
   "method_version": 1,
   "data_source": "World Bank (live)",
   "tiers": [
@@ -51,11 +51,11 @@
       "data_quality": "Estimated from public benchmarks (launch pricing)",
       "launch_rate": true,
       "economy": {
-        "gdp_pc_ppp_usd": 71934,
+        "gdp_pc_ppp_usd": 72198,
         "gdp_year": "2025",
         "inflation_pct": 2.9,
-        "growth_pct": 1.4,
-        "condition": "slowing"
+        "growth_pct": 1.6,
+        "condition": "expanding"
       },
       "tiers": [
         {
@@ -159,10 +159,10 @@
       "data_quality": "Estimated from public benchmarks (launch pricing)",
       "launch_rate": true,
       "economy": {
-        "gdp_pc_ppp_usd": 66746,
+        "gdp_pc_ppp_usd": 66783,
         "gdp_year": "2025",
         "inflation_pct": 2.1,
-        "growth_pct": 1.7,
+        "growth_pct": 1.9,
         "condition": "expanding"
       },
       "tiers": [
@@ -231,7 +231,7 @@
       "data_quality": "Estimated from public benchmarks (launch pricing)",
       "launch_rate": true,
       "economy": {
-        "gdp_pc_ppp_usd": 63975,
+        "gdp_pc_ppp_usd": 63974,
         "gdp_year": "2025",
         "inflation_pct": 0.9,
         "growth_pct": 0.8,
@@ -267,7 +267,7 @@
       "data_quality": "Estimated from public benchmarks (launch pricing)",
       "launch_rate": true,
       "economy": {
-        "gdp_pc_ppp_usd": 75407,
+        "gdp_pc_ppp_usd": 76387,
         "gdp_year": "2025",
         "inflation_pct": 2.2,
         "growth_pct": 0.2,
@@ -303,10 +303,10 @@
       "data_quality": "Estimated from public benchmarks (launch pricing)",
       "launch_rate": true,
       "economy": {
-        "gdp_pc_ppp_usd": 11748,
+        "gdp_pc_ppp_usd": 11825,
         "gdp_year": "2025",
         "inflation_pct": 2.4,
-        "growth_pct": 7.6,
+        "growth_pct": 7.8,
         "condition": "expanding"
       },
       "tiers": [
@@ -447,10 +447,10 @@
       "data_quality": "Estimated from public benchmarks (launch pricing)",
       "launch_rate": true,
       "economy": {
-        "gdp_pc_ppp_usd": 25868,
+        "gdp_pc_ppp_usd": 25902,
         "gdp_year": "2025",
         "inflation_pct": 3.8,
-        "growth_pct": 0.6,
+        "growth_pct": 0.5,
         "condition": "slowing"
       },
       "tiers": [
@@ -483,10 +483,10 @@
       "data_quality": "Estimated from public benchmarks (launch pricing)",
       "launch_rate": true,
       "economy": {
-        "gdp_pc_ppp_usd": 87320,
+        "gdp_pc_ppp_usd": 86665,
         "gdp_year": "2025",
         "inflation_pct": 3.2,
-        "growth_pct": 1.8,
+        "growth_pct": 1.6,
         "condition": "expanding"
       },
       "tiers": [
@@ -555,10 +555,10 @@
       "data_quality": "Estimated from public benchmarks (launch pricing)",
       "launch_rate": true,
       "economy": {
-        "gdp_pc_ppp_usd": 73784,
+        "gdp_pc_ppp_usd": 73849,
         "gdp_year": "2025",
         "inflation_pct": 2.0,
-        "growth_pct": 4.5,
+        "growth_pct": 4.6,
         "condition": "expanding"
       },
       "tiers": [
@@ -591,10 +591,10 @@
       "data_quality": "Estimated from public benchmarks (launch pricing)",
       "launch_rate": true,
       "economy": {
-        "gdp_pc_ppp_usd": 15906,
+        "gdp_pc_ppp_usd": 16540,
         "gdp_year": "2025",
         "inflation_pct": 3.2,
-        "growth_pct": 1.1,
+        "growth_pct": 0.9,
         "condition": "slowing"
       },
       "tiers": [
@@ -627,10 +627,10 @@
       "data_quality": "Estimated from public benchmarks (launch pricing)",
       "launch_rate": true,
       "economy": {
-        "gdp_pc_ppp_usd": 63125,
+        "gdp_pc_ppp_usd": 63441,
         "gdp_year": "2025",
         "inflation_pct": 2.1,
-        "growth_pct": 1.0,
+        "growth_pct": 1.1,
         "condition": "slowing"
       },
       "tiers": [
@@ -647,12 +647,12 @@
         {
           "id": "featured",
           "name": "Featured",
-          "price_usd": 15
+          "price_usd": 20
         },
         {
           "id": "exclusive",
           "name": "Exclusive",
-          "price_usd": 45
+          "price_usd": 50
         }
       ]
     },
@@ -663,10 +663,10 @@
       "data_quality": "Estimated from public benchmarks (launch pricing)",
       "launch_rate": true,
       "economy": {
-        "gdp_pc_ppp_usd": 59868,
+        "gdp_pc_ppp_usd": 59964,
         "gdp_year": "2025",
         "inflation_pct": 2.7,
-        "growth_pct": 2.8,
+        "growth_pct": 2.6,
         "condition": "expanding"
       },
       "tiers": [
@@ -699,10 +699,10 @@
       "data_quality": "Estimated from public benchmarks (launch pricing)",
       "launch_rate": true,
       "economy": {
-        "gdp_pc_ppp_usd": 64606,
+        "gdp_pc_ppp_usd": 64693,
         "gdp_year": "2025",
         "inflation_pct": 3.9,
-        "growth_pct": 1.4,
+        "growth_pct": 1.3,
         "condition": "slowing"
       },
       "tiers": [
@@ -771,9 +771,9 @@
       "data_quality": "Estimated from public benchmarks (launch pricing)",
       "launch_rate": true,
       "economy": {
-        "gdp_pc_ppp_usd": 25704,
+        "gdp_pc_ppp_usd": 25767,
         "gdp_year": "2025",
-        "inflation_pct": 3.0,
+        "inflation_pct": 3.2,
         "growth_pct": 2.9,
         "condition": "expanding"
       },
@@ -805,5 +805,6 @@
   "price_lock_months": 3,
   "sends_per_month": 4,
   "launch_audience": 100,
+  "competitor_rates_used": 0,
   "contact_url": ""
 }
