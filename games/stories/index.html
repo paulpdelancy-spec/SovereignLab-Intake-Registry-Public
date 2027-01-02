@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://challenges.cloudflare.com; style-src 'unsafe-inline'; connect-src 'self' https://sovereignlab-stories.sovereignlab-okc.workers.dev; frame-src https://challenges.cloudflare.com; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>SovereignLab Learning Stories</title>
+<style>
+:root{--bg:#f5f2ea;--card:#fffdf8;--ink:#1c2230;--muted:#586174;--line:#ddd6c5;--accent:#0f6b63;--accent-ink:#fff;--warn:#8a4b00;
+  --serif:Georgia,"Iowan Old Style","Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+@media (prefers-color-scheme: dark){:root{--bg:#10141c;--card:#1a2030;--ink:#eceff5;--muted:#a6b0c2;--line:#2c3549;--accent:#4cc0b3;--accent-ink:#06201d;--warn:#f0b56a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--sans)}
+main{max-width:760px;margin:0 auto;padding:20px 16px 8px}
+h1{font:700 1.9rem/1.2 var(--serif);margin:.3em 0 .4em}
+h2{font:700 1.3rem/1.3 var(--serif);margin:1.6em 0 .5em}
+.muted{color:var(--muted)} .small{font-size:.9rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:8px 0}
+label{display:block;font-weight:600;margin:10px 0 4px}
+select,textarea,button{font:inherit;color:inherit}
+select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.bar select{width:auto;min-width:9em}
+textarea{min-height:150px;resize:vertical}
+button{cursor:pointer;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);padding:10px 16px;font-weight:600}
+button.ghost{background:transparent;color:var(--accent)} button:disabled{opacity:.5;cursor:default}
+.meta{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.85rem;color:var(--muted);margin-bottom:6px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:0 9px}
+.story{white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.check{display:flex;gap:10px;align-items:flex-start;margin:12px 0} .check input{margin-top:.35em;width:1.2em;height:1.2em}
+.msg{margin:12px 0;padding:10px 12px;border-radius:8px;border:1px solid var(--line)} .msg.ok{border-color:var(--accent)} .msg.no{border-color:var(--warn);color:var(--warn)}
+footer{max-width:760px;margin:24px auto 0;padding:16px;border-top:1px solid var(--line);font-size:.88rem;color:var(--muted)}
+footer a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<div class="bar"><label for="ui" style="margin:0">&#127760;</label><select id="ui" aria-label="Language"></select></div>
+<h1 id="t-title"></h1>
+<p id="t-intro" class="muted"></p>
+
+<h2 id="t-read"></h2>
+<div class="bar">
+  <div><label for="fl" id="t-fl"></label><select id="fl"></select></div>
+  <div><label for="fc" id="t-fc"></label><select id="fc"></select></div>
+</div>
+<div id="list" aria-live="polite"></div>
+<p><button type="button" id="more" class="ghost" hidden></button></p>
+
+<h2 id="t-share"></h2>
+<form id="form" class="card" novalidate>
+  <p id="t-rules" class="small muted" style="margin-top:0"></p>
+  <label for="sl" id="t-sl"></label><select id="sl"></select>
+  <label for="sc" id="t-sc"></label><select id="sc"></select>
+  <label for="body" id="t-body"></label>
+  <textarea id="body" maxlength="1500"></textarea>
+  <div class="check"><input type="checkbox" id="age"><label for="age" id="t-age" style="margin:0;font-weight:400"></label></div>
+  <div id="ts"></div>
+  <p><button type="submit" id="send"></button></p>
+  <div id="note" role="status" aria-live="polite"></div>
+  <p><button type="button" id="forget" class="ghost" hidden></button></p>
+</form>
+</main>
+<footer>
+<p style="margin:0 0 .6em"><a href="../board/">Community Board</a> &middot; <a href="../../SignUp_2Free_Reports.html">Sign up for free reports</a> &middot; <a href="../">Games</a> &middot; <a id="wk-latest" href="../">Weekly games, in 14 languages</a> &middot; <a href="../learn/">Learn to read</a> &middot; <a href="../words/">Learn to read and play games in your native language</a></p>
+<script>(function(){var a=document.getElementById("wk-latest");if(!a||!window.fetch)return;fetch("../manifest.json").then(function(r){return r.json()}).then(function(m){var w=null;(m.weeks||[]).forEach(function(x){if(!w||(x.index||0)>(w.index||0))w=x});if(w&&/^[0-9]{4}-W[0-9]{2}$/.test(w.id)){a.href="../weeks/"+w.id+".html"}}).catch(function(){})})();</script>
+<p id="t-priv" style="margin:.4em 0"></p>
+<p class="small" style="margin:.4em 0">Spam check by Cloudflare Turnstile. Interface translations are machine-made and have not yet been checked by native speakers. Stories are personal views, not advice.</p>
+&copy; 2027 SovereignLab. All rights reserved. <a href="../TERMS.txt">Terms of use</a>
+</footer>
+<script id="i18n" type="application/json">{"en": {"title": "Learning Stories", "intro": "Read and share how learning to read and count is going, in any language. Every story helps someone else feel less alone.", "read_h": "Read stories", "share_h": "Share your story", "f_lang": "Language", "f_cat": "Topic", "all": "All", "reading": "Reading", "counting": "Counting", "journey": "My journey", "challenges": "Challenges", "solutions": "Solutions", "l_story": "Your story", "ph": "What is it like for you? What is hard? What helped?", "age": "I am 13 or older, and I have not included my name, contact details or address.", "send": "Share my story", "pending": "Thank you! A person reads each new story before it appears. Yours will be shown soon.", "live": "Thank you! Your story is now on the board.", "hid": "Some personal details were hidden automatically.", "err": "Something went wrong. Please try again.", "none": "No stories here yet. Be the first to share.", "more": "Show more", "report": "Report", "reported": "Thank you. We will look at it.", "forget": "Delete all my stories", "forgot": "Your stories were deleted.", "rules": "Please do not share your name, phone, email, address, school or workplace. Be kind. A person reads the first stories before they appear.", "privacy": "No accounts. We do not store your name, email or IP address. Anonymous stories only. Stories are deleted automatically after 30 days.", "other": "Other", "confirm": "Delete everything you posted from this device?", "closed": "The board is not open yet."}, "es": {"title": "Historias de aprendizaje", "intro": "Lee y comparte cómo te va al aprender a leer y a contar, en cualquier idioma. Cada historia ayuda a que otra persona se sienta menos sola.", "read_h": "Leer historias", "share_h": "Comparte tu historia", "f_lang": "Idioma", "f_cat": "Tema", "all": "Todos", "reading": "Lectura", "counting": "Contar", "journey": "Mi camino", "challenges": "Desafíos", "solutions": "Soluciones", "l_story": "Tu historia", "ph": "¿Cómo es para ti? ¿Qué es difícil? ¿Qué te ayudó?", "age": "Tengo 13 años o más y no he incluido mi nombre, datos de contacto ni dirección.", "send": "Compartir mi historia", "pending": "¡Gracias! Una persona lee cada historia nueva antes de que aparezca. La tuya se mostrará pronto.", "live": "¡Gracias! Tu historia ya está en el tablero.", "hid": "Se ocultaron automáticamente algunos datos personales.", "err": "Algo salió mal. Inténtalo de nuevo.", "none": "Aún no hay historias aquí. Sé la primera persona en compartir.", "more": "Mostrar más", "report": "Denunciar", "reported": "Gracias. Lo revisaremos.", "forget": "Borrar todas mis historias", "forgot": "Tus historias fueron borradas.", "rules": "No compartas tu nombre, teléfono, correo, dirección, escuela ni lugar de trabajo. Sé amable. Una persona lee las primeras historias antes de publicarlas.", "privacy": "Sin cuentas. No guardamos tu nombre, correo ni dirección IP. Solo historias anónimas. Las historias se borran automáticamente después de 30 días.", "other": "Otro", "confirm": "¿Borrar todo lo que publicaste desde este dispositivo?", "closed": "El tablero aún no está abierto."}, "hi": {"title": "सीखने की कहानियाँ", "intro": "पढ़ना और गिनना सीखने का आपका सफ़र कैसा चल रहा है, किसी भी भाषा में पढ़ें और साझा करें। हर कहानी किसी और को अकेला महसूस करने से बचाती है।", "read_h": "कहानियाँ पढ़ें", "share_h": "अपनी कहानी साझा करें", "f_lang": "भाषा", "f_cat": "विषय", "all": "सभी", "reading": "पढ़ना", "counting": "गिनना", "journey": "मेरा सफ़र", "challenges": "चुनौतियाँ", "solutions": "समाधान", "l_story": "आपकी कहानी", "ph": "आपके लिए यह कैसा है? क्या मुश्किल है? किससे मदद मिली?", "age": "मेरी उम्र 13 साल या उससे अधिक है, और मैंने अपना नाम, संपर्क जानकारी या पता नहीं लिखा है।", "send": "मेरी कहानी साझा करें", "pending": "धन्यवाद! हर नई कहानी दिखने से पहले कोई व्यक्ति उसे पढ़ता है। आपकी कहानी जल्द दिखाई जाएगी।", "live": "धन्यवाद! आपकी कहानी अब बोर्ड पर है।", "hid": "कुछ निजी जानकारी अपने आप छिपा दी गई।", "err": "कुछ गड़बड़ हो गई। कृपया फिर कोशिश करें।", "none": "यहाँ अभी कोई कहानी नहीं है। सबसे पहले साझा करें।", "more": "और दिखाएँ", "report": "रिपोर्ट करें", "reported": "धन्यवाद। हम इसे देखेंगे।", "forget": "मेरी सभी कहानियाँ हटाएँ", "forgot": "आपकी कहानियाँ हटा दी गईं।", "rules": "कृपया अपना नाम, फ़ोन, ईमेल, पता, स्कूल या कार्यस्थल साझा न करें। दयालु रहें। पहली कहानियाँ छपने से पहले कोई व्यक्ति उन्हें पढ़ता है।", "privacy": "कोई खाता नहीं। हम आपका नाम, ईमेल या आईपी पता नहीं रखते। केवल गुमनाम कहानियाँ। कहानियाँ 30 दिन बाद अपने आप हटा दी जाती हैं।", "other": "अन्य", "confirm": "इस डिवाइस से आपकी पोस्ट की सारी कहानियाँ हटाएँ?", "closed": "बोर्ड अभी खुला नहीं है।"}, "ar": {"title": "قصص التعلّم", "intro": "اقرأ وشارك كيف تسير رحلتك في تعلّم القراءة والعدّ، بأي لغة. كل قصة تساعد شخصًا آخر على ألّا يشعر بالوحدة.", "read_h": "اقرأ القصص", "share_h": "شارك قصتك", "f_lang": "اللغة", "f_cat": "الموضوع", "all": "الكل", "reading": "القراءة", "counting": "العدّ", "journey": "رحلتي", "challenges": "التحديات", "solutions": "الحلول", "l_story": "قصتك", "ph": "كيف تسير الأمور معك؟ ما الصعب؟ ما الذي ساعدك؟", "age": "عمري 13 عامًا أو أكثر، ولم أكتب اسمي أو بيانات الاتصال بي أو عنواني.", "send": "شارك قصتي", "pending": "شكرًا! يقرأ شخص كل قصة جديدة قبل ظهورها. ستظهر قصتك قريبًا.", "live": "شكرًا! قصتك الآن على اللوحة.", "hid": "تم إخفاء بعض البيانات الشخصية تلقائيًا.", "err": "حدث خطأ. حاول مرة أخرى.", "none": "لا توجد قصص هنا بعد. كن أول من يشارك.", "more": "عرض المزيد", "report": "إبلاغ", "reported": "شكرًا. سننظر في الأمر.", "forget": "احذف كل قصصي", "forgot": "تم حذف قصصك.", "rules": "من فضلك لا تشارك اسمك أو هاتفك أو بريدك أو عنوانك أو مدرستك أو مكان عملك. كن لطيفًا. يقرأ شخص القصص الأولى قبل نشرها.", "privacy": "بلا حسابات. لا نحتفظ باسمك أو بريدك أو عنوان IP. قصص مجهولة فقط. تُحذف القصص تلقائيًا بعد 30 يومًا.", "other": "أخرى", "confirm": "هل تريد حذف كل ما نشرته من هذا الجهاز؟", "closed": "اللوحة لم تُفتح بعد."}, "zh": {"title": "学习故事", "intro": "用任何语言阅读并分享你学习阅读和数数的经历。每一个故事都能让别人感到不再孤单。", "read_h": "阅读故事", "share_h": "分享你的故事", "f_lang": "语言", "f_cat": "主题", "all": "全部", "reading": "阅读", "counting": "数数", "journey": "我的历程", "challenges": "困难", "solutions": "办法", "l_story": "你的故事", "ph": "对你来说是什么样的？什么比较难？什么帮了你？", "age": "我已年满13岁，并且没有写入我的姓名、联系方式或地址。", "send": "分享我的故事", "pending": "谢谢！每个新故事在显示前都会由真人阅读。你的故事很快就会显示。", "live": "谢谢！你的故事已发布到留言板。", "hid": "已自动隐藏部分个人信息。", "err": "出错了，请重试。", "none": "这里还没有故事。来做第一个分享的人吧。", "more": "显示更多", "report": "举报", "reported": "谢谢，我们会查看。", "forget": "删除我的所有故事", "forgot": "你的故事已删除。", "rules": "请不要分享你的姓名、电话、邮箱、地址、学校或工作单位。请友善待人。最初的故事会由真人阅读后再发布。", "privacy": "无需账号。我们不保存你的姓名、邮箱或IP地址。只有匿名故事。 故事会在30天后自动删除。", "other": "其他", "confirm": "要从此设备删除你发布的所有内容吗？", "closed": "留言板尚未开放。"}, "pt": {"title": "Histórias de aprendizagem", "intro": "Leia e compartilhe como está sendo aprender a ler e a contar, em qualquer idioma. Cada história ajuda alguém a se sentir menos sozinho.", "read_h": "Ler histórias", "share_h": "Compartilhe sua história", "f_lang": "Idioma", "f_cat": "Tema", "all": "Todos", "reading": "Leitura", "counting": "Contagem", "journey": "Minha jornada", "challenges": "Desafios", "solutions": "Soluções", "l_story": "Sua história", "ph": "Como está sendo para você? O que é difícil? O que ajudou?", "age": "Tenho 13 anos ou mais e não incluí meu nome, contatos nem endereço.", "send": "Compartilhar minha história", "pending": "Obrigado! Uma pessoa lê cada história nova antes de ela aparecer. A sua será exibida em breve.", "live": "Obrigado! Sua história já está no quadro.", "hid": "Alguns dados pessoais foram ocultados automaticamente.", "err": "Algo deu errado. Tente novamente.", "none": "Ainda não há histórias aqui. Seja a primeira pessoa a compartilhar.", "more": "Mostrar mais", "report": "Denunciar", "reported": "Obrigado. Vamos analisar.", "forget": "Apagar todas as minhas histórias", "forgot": "Suas histórias foram apagadas.", "rules": "Não compartilhe seu nome, telefone, e-mail, endereço, escola ou local de trabalho. Seja gentil. Uma pessoa lê as primeiras histórias antes de publicá-las.", "privacy": "Sem contas. Não guardamos seu nome, e-mail nem endereço IP. Somente histórias anônimas. As histórias são apagadas automaticamente após 30 dias.", "other": "Outro", "confirm": "Apagar tudo o que você publicou neste dispositivo?", "closed": "O quadro ainda não está aberto."}, "fr": {"title": "Histoires d’apprentissage", "intro": "Lisez et partagez où vous en êtes dans l’apprentissage de la lecture et du calcul, dans n’importe quelle langue. Chaque histoire aide quelqu’un à se sentir moins seul.", "read_h": "Lire les histoires", "share_h": "Partagez votre histoire", "f_lang": "Langue", "f_cat": "Sujet", "all": "Tous", "reading": "Lecture", "counting": "Comptage", "journey": "Mon parcours", "challenges": "Difficultés", "solutions": "Solutions", "l_story": "Votre histoire", "ph": "Comment cela se passe-t-il pour vous ? Qu’est-ce qui est difficile ? Qu’est-ce qui a aidé ?", "age": "J’ai 13 ans ou plus et je n’ai pas indiqué mon nom, mes coordonnées ni mon adresse.", "send": "Partager mon histoire", "pending": "Merci ! Une personne lit chaque nouvelle histoire avant qu’elle apparaisse. La vôtre sera bientôt affichée.", "live": "Merci ! Votre histoire est maintenant sur le tableau.", "hid": "Certaines informations personnelles ont été masquées automatiquement.", "err": "Une erreur s’est produite. Veuillez réessayer.", "none": "Aucune histoire ici pour l’instant. Soyez la première personne à partager.", "more": "Afficher plus", "report": "Signaler", "reported": "Merci. Nous allons l’examiner.", "forget": "Supprimer toutes mes histoires", "forgot": "Vos histoires ont été supprimées.", "rules": "Ne partagez pas votre nom, téléphone, e-mail, adresse, école ou lieu de travail. Soyez bienveillant. Une personne lit les premières histoires avant leur publication.", "privacy": "Aucun compte. Nous ne conservons ni votre nom, ni votre e-mail, ni votre adresse IP. Histoires anonymes uniquement. Les histoires sont supprimées automatiquement après 30 jours.", "other": "Autre", "confirm": "Supprimer tout ce que vous avez publié depuis cet appareil ?", "closed": "Le tableau n’est pas encore ouvert."}, "bn": {"title": "শেখার গল্প", "intro": "যেকোনো ভাষায় পড়া ও গণনা শেখার যাত্রা কেমন চলছে তা পড়ুন ও শেয়ার করুন। প্রতিটি গল্প অন্য কাউকে একা না ভাবতে সাহায্য করে।", "read_h": "গল্প পড়ুন", "share_h": "আপনার গল্প শেয়ার করুন", "f_lang": "ভাষা", "f_cat": "বিষয়", "all": "সব", "reading": "পড়া", "counting": "গণনা", "journey": "আমার যাত্রা", "challenges": "চ্যালেঞ্জ", "solutions": "সমাধান", "l_story": "আপনার গল্প", "ph": "আপনার জন্য এটা কেমন? কী কঠিন? কীসে সাহায্য হয়েছে?", "age": "আমার বয়স ১৩ বা তার বেশি, এবং আমি আমার নাম, যোগাযোগের তথ্য বা ঠিকানা লিখিনি।", "send": "আমার গল্প শেয়ার করুন", "pending": "ধন্যবাদ! প্রতিটি নতুন গল্প দেখানোর আগে একজন মানুষ পড়েন। আপনার গল্প শীঘ্রই দেখানো হবে।", "live": "ধন্যবাদ! আপনার গল্প এখন বোর্ডে আছে।", "hid": "কিছু ব্যক্তিগত তথ্য স্বয়ংক্রিয়ভাবে লুকানো হয়েছে।", "err": "কিছু ভুল হয়েছে। আবার চেষ্টা করুন।", "none": "এখানে এখনও কোনো গল্প নেই। প্রথম শেয়ারকারী হোন।", "more": "আরও দেখান", "report": "রিপোর্ট করুন", "reported": "ধন্যবাদ। আমরা দেখব।", "forget": "আমার সব গল্প মুছুন", "forgot": "আপনার গল্প মুছে ফেলা হয়েছে।", "rules": "দয়া করে আপনার নাম, ফোন, ইমেল, ঠিকানা, স্কুল বা কর্মস্থল শেয়ার করবেন না। সদয় থাকুন। প্রথম গল্পগুলো প্রকাশের আগে একজন মানুষ পড়েন।", "privacy": "কোনো অ্যাকাউন্ট নেই। আমরা আপনার নাম, ইমেল বা আইপি ঠিকানা রাখি না। শুধু বেনামি গল্প। গল্পগুলো ৩০ দিন পরে স্বয়ংক্রিয়ভাবে মুছে যায়।", "other": "অন্যান্য", "confirm": "এই ডিভাইস থেকে আপনার পোস্ট করা সব মুছে ফেলবেন?", "closed": "বোর্ড এখনও খোলেনি।"}, "ru": {"title": "Истории обучения", "intro": "Читайте и делитесь тем, как проходит обучение чтению и счёту, на любом языке. Каждая история помогает кому-то почувствовать себя менее одиноким.", "read_h": "Читать истории", "share_h": "Поделитесь своей историей", "f_lang": "Язык", "f_cat": "Тема", "all": "Все", "reading": "Чтение", "counting": "Счёт", "journey": "Мой путь", "challenges": "Трудности", "solutions": "Решения", "l_story": "Ваша история", "ph": "Как это проходит у вас? Что трудно? Что помогло?", "age": "Мне 13 лет или больше, и я не указал(а) своё имя, контакты или адрес.", "send": "Поделиться историей", "pending": "Спасибо! Каждую новую историю читает человек, прежде чем она появится. Ваша скоро будет показана.", "live": "Спасибо! Ваша история уже на доске.", "hid": "Часть личных данных скрыта автоматически.", "err": "Что-то пошло не так. Попробуйте ещё раз.", "none": "Здесь пока нет историй. Будьте первым, кто поделится.", "more": "Показать ещё", "report": "Пожаловаться", "reported": "Спасибо. Мы посмотрим.", "forget": "Удалить все мои истории", "forgot": "Ваши истории удалены.", "rules": "Не указывайте имя, телефон, почту, адрес, школу или место работы. Будьте добры. Первые истории читает человек до публикации.", "privacy": "Без аккаунтов. Мы не храним ваше имя, почту или IP-адрес. Только анонимные истории. Истории автоматически удаляются через 30 дней.", "other": "Другой", "confirm": "Удалить всё, что вы опубликовали с этого устройства?", "closed": "Доска ещё не открыта."}, "id": {"title": "Kisah Belajar", "intro": "Baca dan bagikan perjalanan belajar membaca dan berhitung dalam bahasa apa pun. Setiap kisah membantu orang lain merasa tidak sendirian.", "read_h": "Baca kisah", "share_h": "Bagikan kisah Anda", "f_lang": "Bahasa", "f_cat": "Topik", "all": "Semua", "reading": "Membaca", "counting": "Berhitung", "journey": "Perjalanan saya", "challenges": "Tantangan", "solutions": "Solusi", "l_story": "Kisah Anda", "ph": "Bagaimana rasanya bagi Anda? Apa yang sulit? Apa yang membantu?", "age": "Usia saya 13 tahun atau lebih, dan saya tidak mencantumkan nama, kontak, atau alamat saya.", "send": "Bagikan kisah saya", "pending": "Terima kasih! Seorang manusia membaca setiap kisah baru sebelum tampil. Kisah Anda akan segera ditampilkan.", "live": "Terima kasih! Kisah Anda sudah ada di papan.", "hid": "Beberapa data pribadi disembunyikan otomatis.", "err": "Terjadi kesalahan. Silakan coba lagi.", "none": "Belum ada kisah di sini. Jadilah yang pertama berbagi.", "more": "Tampilkan lebih banyak", "report": "Laporkan", "reported": "Terima kasih. Kami akan memeriksanya.", "forget": "Hapus semua kisah saya", "forgot": "Kisah Anda telah dihapus.", "rules": "Jangan bagikan nama, telepon, email, alamat, sekolah, atau tempat kerja Anda. Bersikaplah baik. Kisah-kisah pertama dibaca seseorang sebelum tampil.", "privacy": "Tanpa akun. Kami tidak menyimpan nama, email, atau alamat IP Anda. Hanya kisah anonim. Kisah dihapus otomatis setelah 30 hari.", "other": "Lainnya", "confirm": "Hapus semua yang Anda kirim dari perangkat ini?", "closed": "Papan belum dibuka."}, "de": {"title": "Lerngeschichten", "intro": "Lesen und teilen Sie, wie das Lesen- und Zählenlernen läuft, in jeder Sprache. Jede Geschichte hilft jemandem, sich weniger allein zu fühlen.", "read_h": "Geschichten lesen", "share_h": "Teilen Sie Ihre Geschichte", "f_lang": "Sprache", "f_cat": "Thema", "all": "Alle", "reading": "Lesen", "counting": "Zählen", "journey": "Mein Weg", "challenges": "Herausforderungen", "solutions": "Lösungen", "l_story": "Ihre Geschichte", "ph": "Wie ist es für Sie? Was ist schwer? Was hat geholfen?", "age": "Ich bin mindestens 13 Jahre alt und habe weder meinen Namen noch Kontaktdaten oder meine Adresse angegeben.", "send": "Meine Geschichte teilen", "pending": "Danke! Jede neue Geschichte wird von einem Menschen gelesen, bevor sie erscheint. Ihre wird bald angezeigt.", "live": "Danke! Ihre Geschichte steht jetzt auf der Tafel.", "hid": "Einige persönliche Angaben wurden automatisch ausgeblendet.", "err": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.", "none": "Hier gibt es noch keine Geschichten. Teilen Sie als Erste oder Erster.", "more": "Mehr anzeigen", "report": "Melden", "reported": "Danke. Wir sehen es uns an.", "forget": "Alle meine Geschichten löschen", "forgot": "Ihre Geschichten wurden gelöscht.", "rules": "Bitte teilen Sie weder Namen, Telefon, E-Mail, Adresse, Schule noch Arbeitsplatz. Seien Sie freundlich. Die ersten Geschichten werden vor der Veröffentlichung von einem Menschen gelesen.", "privacy": "Keine Konten. Wir speichern weder Ihren Namen noch Ihre E-Mail oder IP-Adresse. Nur anonyme Geschichten. Geschichten werden nach 30 Tagen automatisch gelöscht.", "other": "Andere", "confirm": "Alles löschen, was Sie von diesem Gerät aus veröffentlicht haben?", "closed": "Die Tafel ist noch nicht geöffnet."}, "ja": {"title": "学びのストーリー", "intro": "読み書きや数え方を学ぶ道のりを、どの言語でも読んで共有しましょう。ひとつひとつのストーリーが、誰かの孤独をやわらげます。", "read_h": "ストーリーを読む", "share_h": "あなたのストーリーを共有", "f_lang": "言語", "f_cat": "テーマ", "all": "すべて", "reading": "読むこと", "counting": "数えること", "journey": "私の歩み", "challenges": "困っていること", "solutions": "解決のヒント", "l_story": "あなたのストーリー", "ph": "あなたにとってどんな感じですか？何が難しいですか？何が助けになりましたか？", "age": "私は13歳以上で、名前・連絡先・住所は書いていません。", "send": "ストーリーを共有する", "pending": "ありがとうございます！新しいストーリーは、表示される前に人が読みます。あなたのものもまもなく表示されます。", "live": "ありがとうございます！あなたのストーリーが掲示板に載りました。", "hid": "個人情報の一部を自動的に非表示にしました。", "err": "問題が起きました。もう一度お試しください。", "none": "まだストーリーがありません。最初に共有してみませんか。", "more": "もっと見る", "report": "報告", "reported": "ありがとうございます。確認します。", "forget": "私のストーリーをすべて削除", "forgot": "あなたのストーリーを削除しました。", "rules": "名前・電話・メール・住所・学校・勤務先は書かないでください。やさしい言葉でお願いします。最初のストーリーは、公開前に人が読みます。", "privacy": "アカウントは不要です。名前・メール・IPアドレスは保存しません。匿名のストーリーのみです。 ストーリーは30日後に自動的に削除されます。", "other": "その他", "confirm": "この端末から投稿したものをすべて削除しますか？", "closed": "掲示板はまだ開いていません。"}, "ko": {"title": "배움 이야기", "intro": "어떤 언어로든 읽기와 셈하기를 배우는 여정을 읽고 나눠 보세요. 이야기 하나하나가 누군가의 외로움을 덜어 줍니다.", "read_h": "이야기 읽기", "share_h": "내 이야기 나누기", "f_lang": "언어", "f_cat": "주제", "all": "전체", "reading": "읽기", "counting": "셈하기", "journey": "나의 여정", "challenges": "어려움", "solutions": "해결 방법", "l_story": "내 이야기", "ph": "어떠신가요? 무엇이 어려운가요? 무엇이 도움이 되었나요?", "age": "저는 만 13세 이상이며 이름, 연락처, 주소를 적지 않았습니다.", "send": "내 이야기 공유", "pending": "감사합니다! 새 이야기는 나타나기 전에 사람이 읽습니다. 곧 표시됩니다.", "live": "감사합니다! 이야기가 게시판에 올라갔습니다.", "hid": "일부 개인 정보는 자동으로 가려졌습니다.", "err": "문제가 생겼습니다. 다시 시도해 주세요.", "none": "아직 이야기가 없습니다. 첫 번째로 나눠 보세요.", "more": "더 보기", "report": "신고", "reported": "감사합니다. 확인하겠습니다.", "forget": "내 이야기 모두 삭제", "forgot": "이야기가 삭제되었습니다.", "rules": "이름, 전화번호, 이메일, 주소, 학교, 직장은 적지 마세요. 친절하게 써 주세요. 처음 올라오는 이야기는 공개 전에 사람이 읽습니다.", "privacy": "계정이 없습니다. 이름, 이메일, IP 주소를 저장하지 않습니다. 익명 이야기만 받습니다. 이야기는 30일 후 자동으로 삭제됩니다.", "other": "기타", "confirm": "이 기기에서 올린 모든 글을 삭제할까요?", "closed": "게시판이 아직 열리지 않았습니다."}, "nl": {"title": "Leerverhalen", "intro": "Lees en deel hoe het leren lezen en tellen gaat, in elke taal. Elk verhaal helpt iemand zich minder alleen te voelen.", "read_h": "Verhalen lezen", "share_h": "Deel je verhaal", "f_lang": "Taal", "f_cat": "Onderwerp", "all": "Alles", "reading": "Lezen", "counting": "Tellen", "journey": "Mijn reis", "challenges": "Uitdagingen", "solutions": "Oplossingen", "l_story": "Jouw verhaal", "ph": "Hoe gaat het voor jou? Wat is moeilijk? Wat heeft geholpen?", "age": "Ik ben 13 jaar of ouder en heb mijn naam, contactgegevens of adres niet ingevuld.", "send": "Mijn verhaal delen", "pending": "Bedankt! Elk nieuw verhaal wordt door een mens gelezen voordat het verschijnt. Het jouwe verschijnt binnenkort.", "live": "Bedankt! Je verhaal staat nu op het bord.", "hid": "Sommige persoonlijke gegevens zijn automatisch verborgen.", "err": "Er ging iets mis. Probeer het opnieuw.", "none": "Er zijn hier nog geen verhalen. Wees de eerste die deelt.", "more": "Meer tonen", "report": "Melden", "reported": "Bedankt. We kijken ernaar.", "forget": "Al mijn verhalen verwijderen", "forgot": "Je verhalen zijn verwijderd.", "rules": "Deel geen naam, telefoonnummer, e-mailadres, adres, school of werkplek. Wees aardig. De eerste verhalen worden voor publicatie door een mens gelezen.", "privacy": "Geen accounts. We bewaren je naam, e-mailadres of IP-adres niet. Alleen anonieme verhalen. Verhalen worden na 30 dagen automatisch verwijderd.", "other": "Anders", "confirm": "Alles verwijderen wat je vanaf dit apparaat hebt geplaatst?", "closed": "Het bord is nog niet geopend."}}</script>
+<script>
+(function(){
+"use strict";
+var API = "https://sovereignlab-stories.sovereignlab-okc.workers.dev", SITEKEY = "0x4AAAAAAHN1s5MjHNjocEPK";
+var I18N = JSON.parse(document.getElementById("i18n").textContent);
+var NAMES = [["en", "English"], ["es", "Español"], ["hi", "हिन्दी"], ["ar", "العربية"], ["zh", "中文(简体)"], ["pt", "Português"], ["fr", "Français"], ["bn", "বাংলা"], ["ru", "Русский"], ["id", "Bahasa Indonesia"], ["de", "Deutsch"], ["ja", "日本語"], ["ko", "한국어"], ["nl", "Nederlands"]];
+var CATS = ["reading","counting","journey","challenges","solutions"];
+var ui = "en", tsToken = "", tsId = null, next = 0, busy = false;
+function $(id){ return document.getElementById(id); }
+function t(k){ return (I18N[ui] && I18N[ui][k]) || I18N.en[k] || k; }
+function store(k, v){ try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch(e){} return null; }
+function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function langName(c){ for (var i = 0; i < NAMES.length; i++) if (NAMES[i][0] === c) return NAMES[i][1]; return t("other"); }
+function fill(sel, items, keep){ var cur = keep ? sel.value : null; sel.textContent = ""; items.forEach(function(it){ var o = el("option", null, it[1]); o.value = it[0]; sel.appendChild(o); }); if (cur != null) sel.value = cur; }
+
+function detect(){
+  var saved = store("sl_ui"); if (saved && I18N[saved]) return saved;
+  var prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
+  for (var i = 0; i < prefs.length; i++){ var c = String(prefs[i]).toLowerCase().split("-")[0]; if (I18N[c]) return c; }
+  return "en";
+}
+function paint(){
+  document.documentElement.lang = ui; document.documentElement.dir = (ui === "ar") ? "rtl" : "ltr";
+  $("t-title").textContent = t("title"); $("t-intro").textContent = t("intro"); $("t-read").textContent = t("read_h"); $("t-share").textContent = t("share_h");
+  $("t-fl").textContent = t("f_lang"); $("t-fc").textContent = t("f_cat"); $("t-sl").textContent = t("f_lang"); $("t-sc").textContent = t("f_cat");
+  $("t-body").textContent = t("l_story"); $("body").placeholder = t("ph"); $("t-age").textContent = t("age"); $("send").textContent = t("send");
+  $("t-rules").textContent = t("rules"); $("t-priv").textContent = t("privacy"); $("more").textContent = t("more"); $("forget").textContent = t("forget");
+  var all = [["", t("all")]].concat(NAMES.map(function(n){ return [n[0], n[1]]; }));
+  fill($("fl"), all, true);
+  var langs = NAMES.map(function(n){ return [n[0], n[1]]; }).concat([["other", t("other")]]);
+  var sl = $("sl"), cur = sl.value; fill(sl, langs, false); sl.value = cur || ui;
+  fill($("fc"), [["", t("all")]].concat(CATS.map(function(c){ return [c, t(c)]; })), true);
+  var sc = $("sc"), cc = sc.value; fill(sc, CATS.map(function(c){ return [c, t(c)]; }), false); if (cc) sc.value = cc;
+  $("forget").hidden = !store("sl_tok");
+  if (!API || !SITEKEY) { $("send").disabled = true; note(t("closed"), "no"); }
+}
+function note(text, cls, extra){ var n = $("note"); n.textContent = ""; if (!text) return; var d = el("div", "msg " + (cls || ""), text); n.appendChild(d); if (extra) n.appendChild(el("div", "small muted", extra)); }
+
+function card(s){
+  var c = el("article", "card");
+  var m = el("div", "meta");
+  m.appendChild(el("span", "chip", t(s.category)));
+  m.appendChild(el("span", null, langName(s.lang)));
+  m.appendChild(el("span", null, s.date));
+  m.appendChild(el("span", null, s.handle));
+  c.appendChild(m);
+  var p = el("p", "story", s.body); p.lang = (s.lang === "other") ? "" : s.lang; p.dir = "auto"; c.appendChild(p);
+  var r = el("button", "ghost small", t("report")); r.type = "button"; r.style.marginTop = "8px";
+  r.addEventListener("click", function(){
+    r.disabled = true;
+    fetch(API + "/api/stories/" + s.id + "/report", {method:"POST", headers:{"Content-Type":"application/json"}, body:"{}", credentials:"omit", referrerPolicy:"no-referrer"})
+      .then(function(){ r.textContent = t("reported"); }).catch(function(){ r.disabled = false; });
+  });
+  c.appendChild(r);
+  return c;
+}
+function load(reset){
+  if (busy || !API) return; busy = true;
+  var q = []; if ($("fl").value) q.push("lang=" + encodeURIComponent($("fl").value)); if ($("fc").value) q.push("cat=" + encodeURIComponent($("fc").value));
+  if (!reset && next) q.push("before=" + next);
+  fetch(API + "/api/stories" + (q.length ? "?" + q.join("&") : ""), {credentials:"omit", referrerPolicy:"no-referrer"})
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      var list = $("list"); if (reset) list.textContent = "";
+      (d.stories || []).forEach(function(s){ list.appendChild(card(s)); });
+      next = d.next || 0; $("more").hidden = !next;
+      if (!list.children.length) list.appendChild(el("p", "muted", t("none")));
+    })
+    .catch(function(){ if (reset) { $("list").textContent = ""; $("list").appendChild(el("p", "muted", t("err"))); } })
+    .then(function(){ busy = false; });
+}
+
+function initTurnstile(){
+  if (!SITEKEY || !API) return;
+  var s = document.createElement("script"); s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"; s.async = true;
+  s.onload = function(){ try { tsId = window.turnstile.render("#ts", {sitekey: SITEKEY, callback: function(tok){ tsToken = tok; }, "expired-callback": function(){ tsToken = ""; }}); } catch(e){} };
+  document.head.appendChild(s);
+}
+$("form").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  var body = $("body").value.trim();
+  if (!$("age").checked || body.length < 10 || !tsToken) { note(t("err"), "no"); return; }
+  $("send").disabled = true;
+  var payload = {age13:true, lang:$("sl").value, category:$("sc").value, body:body, ts:tsToken, token:store("sl_tok") || undefined};
+  fetch(API + "/api/stories", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(payload), credentials:"omit", referrerPolicy:"no-referrer"})
+    .then(function(r){ return r.json().then(function(j){ return {ok:r.ok, j:j}; }); })
+    .then(function(x){
+      if (!x.ok) { note(x.j && x.j.error ? x.j.error : t("err"), "no"); return; }
+      if (x.j.token) store("sl_tok", x.j.token);
+      note(x.j.status === "live" ? t("live") : t("pending"), "ok", (x.j.hidden && x.j.hidden.length) ? t("hid") : "");
+      $("body").value = ""; $("age").checked = false; $("forget").hidden = false;
+      if (x.j.status === "live") load(true);
+    })
+    .catch(function(){ note(t("err"), "no"); })
+    .then(function(){ $("send").disabled = !API || !SITEKEY; tsToken = ""; try { if (tsId !== null) window.turnstile.reset(tsId); } catch(e){} });
+});
+$("forget").addEventListener("click", function(){
+  var tok = store("sl_tok"); if (!tok || !window.confirm(t("confirm"))) return;
+  fetch(API + "/api/forget", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({token:tok}), credentials:"omit", referrerPolicy:"no-referrer"})
+    .then(function(r){ if (r.ok || r.status === 404) { store("sl_tok", null); $("forget").hidden = true; note(t("forgot"), "ok"); load(true); } else note(t("err"), "no"); })
+    .catch(function(){ note(t("err"), "no"); });
+});
+$("more").addEventListener("click", function(){ load(false); });
+$("fl").addEventListener("change", function(){ next = 0; load(true); });
+$("fc").addEventListener("change", function(){ next = 0; load(true); });
+$("ui").addEventListener("change", function(){ ui = $("ui").value; store("sl_ui", ui); paint(); });
+
+ui = detect();
+fill($("ui"), NAMES.map(function(n){ return [n[0], n[1]]; }), false); $("ui").value = ui;
+paint(); initTurnstile(); load(true);
+})();
+</script>
+</body>
+</html>
